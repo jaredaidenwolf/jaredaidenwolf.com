@@ -196,3 +196,26 @@ which `git check-ignore` confirms.
   systems that move real business metrics". That text is hard-coded in
   `src/pages/index.astro`, not in `.env`, so it needs rewriting with the page
   copy.
+
+### Step 3: Run locally — 2026-12-25
+
+Done, matching the guide. Jared had already started `npm run dev` himself,
+so no second server was started. The check was run against his server
+(PID 14078):
+
+- It listens on `http://localhost:4321` (IPv6 `[::1]`), and runs on
+  `~/.asdf/installs/nodejs/24.24.0/bin/node`, which confirms asdf picks up
+  `.tool-versions`.
+- It started at 13:42, after the last `.env` edit at 13:41, so it's serving
+  the current values. (Unverified whether the dev server picks up `.env`
+  edits without a restart; to be safe, restart it after editing `.env`.)
+- `/`, `/contact/`, `/writing/` and `/projects/` return 200. `/about/`
+  returns 404, as expected, because the page is added in Step 6. The home
+  page serves the Step 2 values: "Jared Aiden Wolf · Full-Stack Developer",
+  GitHub, LinkedIn and the `mailto:` link.
+- **Found:** the home page shows the theme's sample **testimonials**, from
+  `src/content/testimonials/`, including links to fictional LinkedIn
+  profiles (`sarahchen`, `michaelrodriguez`). The planning doc says
+  testimonials are out of scope, so remove that section from the home page,
+  or empty the collection, in Step 5 or 7. Either way, check the build still
+  passes.
