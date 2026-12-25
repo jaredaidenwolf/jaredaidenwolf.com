@@ -219,3 +219,48 @@ so no second server was started. The check was run against his server
   testimonials are out of scope, so remove that section from the home page,
   or empty the collection, in Step 5 or 7. Either way, check the build still
   passes.
+
+### Step 4: Project structure — 2026-12-25
+
+The guide's map matches the scaffold. Step 4 changes no files. Details the
+map leaves out:
+
+- **Expected and still missing:**
+  - `src/data/` (added in Step 6), `wrangler.jsonc` (Step 9) and
+    `src/pages/rss.xml.js` (Step 11).
+- **Present but not in the map:**
+  - `src/env.d.ts`, `tsconfig.json`, `README.md`, `LICENSE`, `.env.example`.
+  - `src/pages/404.astro`, which Step 9's `not_found_handling: "404-page"`
+    relies on.
+  - `src/pages/robots.txt.ts`, which allows everything and points to
+    `/sitemap-index.xml`.
+- **`src/assets/` holds only `.gitkeep`.** There are no theme images in it;
+  the guide's map says it has some.
+- **Sample content:**
+  - projects 8, decisions 6, journey 9, writing 10, speaking 6,
+    testimonials 2, uses 1 (`my-setup.mdx`, the `tools` category only).
+- **Decision, 2026-12-25 (Jared): keep `/uses` and show it in the nav.**
+  This departs from both the guide (Step 4's map and Step 5's launch nav)
+  and the planning doc (its Site Structure table, and the Launch Checklist
+  nav). Jared's tool list is close to the sample, so it's cheap to launch.
+  - How the page works: `uses.astro` groups entries by `category` (`tools`,
+    `stack`, `environment`), with one `.mdx` file per category. Each file has
+    `items: [{ name, description, url? }]` and an `order`.
+  - What's needed: rewrite `my-setup.mdx` (VS Code, iTerm2, Obsidian,
+    Postman, TablePlus) with Jared's real tools. Optionally add `stack` and
+    `environment` files. Rewrite the `uses` copy in `pages.config.ts`.
+    Speaking stays hidden.
+- **Found: "hidden" doesn't mean gone.** Taking a page out of `nav` doesn't
+  stop Astro building it. The current sitemap lists `/speaking/` and all
+  sample decisions, projects and posts. To keep Speaking off the live site,
+  deleting its sample entries isn't enough, because `/speaking/` would still
+  build as an empty page in the sitemap. Remove `src/pages/speaking.astro`,
+  or exclude it from the sitemap. `/decisions/` has the same problem until
+  its first real entry. Decide in Step 5.
+- **Found: `public/og-image.png` is the theme's promo image** ("Case-Study-First
+  Portfolio Theme for Astro"). It's the preview image for every shared link,
+  including LinkedIn, the main channel in the planning doc's Sharing plan.
+  The guide's Step 5 covers the favicon and photo but doesn't name this file,
+  though `docs/02-configuration/configuration.md` lists it (1200×630). The
+  `favicon*` files and `apple-touch-icon.png` are the theme's too. Replace
+  them all in Step 5.
