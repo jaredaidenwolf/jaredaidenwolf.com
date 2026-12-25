@@ -155,3 +155,44 @@ Done, with these differences from the guide:
   The result is the same as on 2026-12-13: `astro build` works (34 pages),
   but `astro check` crashes with `convertToTsx is not a function`, so
   `npm run build` would fail. The 5.16.7 decision stands.
+
+### Step 2: Configure the site — 2026-12-25
+
+Done. `.env` was copied from `.env.example` and filled in. It's gitignored,
+which `git check-ignore` confirms.
+
+- **Values:**
+  - `SITE_URL=https://jaredaidenwolf.com`, `SITE_LANGUAGE=en`.
+  - Author: "Jared Aiden Wolf", title "Full-Stack Developer", email
+    `jared@jaredaidenwolf.com`, location "Western Massachusetts".
+  - Social: GitHub `jaredaidenwolf` and LinkedIn `in/jaredaidenwolf/`.
+    Twitter is cleared, as the guide says; Mastodon and Bluesky are empty
+    (hidden).
+  - `SITE_TITLE="Jared Aiden Wolf"`. `SITE_DESCRIPTION` and `SITE_AUTHOR_BIO` were
+    drafted from the planning doc's About TL;DR.
+- **Choices the guide leaves open:**
+  - Jared chose the title "Full-Stack Developer" (his current role). The
+    guide's About description says "Back-end developer". The title is
+    written without proper nouns because `index.astro` lowercases it into
+    "I'm Jared Aiden Wolf, full-stack developer…".
+  - `SITE_TITLE` is just the name. It's used for `og:site_name` and as the
+    fallback page title.
+  - **Name: "Jared Aiden Wolf", not the guide's "Jared Wolf"** (Jared's
+    call, 2026-12-25; it matches the domain). The guide and planning doc
+    still say "Jared Wolf" in places that later steps copy from: the RSS
+    `title` and the `<link rel="alternate">` title in Step 11, and "I'm Jared
+    Wolf" in the About draft (Step 6). Use "Jared Aiden Wolf" in all of them
+    unless Jared says otherwise.
+- **Theme details the guide doesn't mention:**
+  - `SITE_AUTHOR_LOCATION` isn't used anywhere in the theme.
+  - `SITE_AUTHOR_BIO` appears only in the JSON-LD structured data, not on
+    any page.
+  - The email is published as a `mailto:` link on /contact/.
+- **Check, not required by the guide:** `npm run build` gave 0 errors and
+  0 warnings, with 34 pages built. There are no "Your Name", `example.com` or
+  `username` placeholders left in `dist/`. The canonical URL, sitemap,
+  title, social links and `mailto:` all use the new values.
+- **Left for Step 5:** the home intro still ends "…focused on building
+  systems that move real business metrics". That text is hard-coded in
+  `src/pages/index.astro`, not in `.env`, so it needs rewriting with the page
+  copy.
