@@ -339,3 +339,56 @@ Jared's decisions are marked (Jared). The sample content stays until Step 7.
   - The sitemap has no `/speaking/` or `/decisions/` entries.
   - The built home page has no testimonials or decisions markup.
   - `og:image` is `https://jaredaidenwolf.com/og-image.png`.
+
+### Step 6: About page — 2026-12-25
+
+Done, following the guide's recipe. **Deviation (Jared): About and Journey
+are merged into one page at `/about`.** The About draft and the Journey
+timeline tell the same career story; the planning doc even sources Journey
+entries from the About page. The prose carries the story, the timeline
+lets a reader scan dates and skills, and the nav loses an item. The site
+isn't live, so `/journey` needs no redirect.
+
+- **`src/data/about.md`:** the planning doc's About "Draft — v2 (December
+  2026)", copied with three changes:
+  - "Jared Wolf" became "Jared Aiden Wolf" (Step 2's name decision).
+  - The bold section labels became `##` headings, so `.prose h2` styles
+    apply.
+  - The `*[link: See my work → / Get in touch →]*` placeholder became links
+    to `/projects` and `/contact`.
+  - The note about where the copy came from is YAML frontmatter, not an
+    HTML comment, because comments ship (see the Step 5 gotcha).
+- **`src/pages.config.ts`:**
+  - Added `about`, with the guide's entry adjusted to "Full-stack
+    developer… building toward forward deployed engineering", not
+    "Back-end developer… AI engineering". That matches Step 2's title and
+    the About page's goal.
+  - `journey` now supplies only the timeline section's heading and intro.
+    The intro was rewritten, since the prose above already tells the story.
+- **`src/pages/about.astro`:** the guide's code (`PageLayout`, `SEO`,
+  `<div class="prose"><Content /></div>`), plus a `<section id="journey">`
+  with the timeline code moved from the old `journey.astro`.
+  - Entries are sorted newest first and rendered with `TimelineEntry`.
+  - The section is skipped entirely if there are no entries.
+  - The entry's rendered body is named `EntryContent`, so it doesn't clash
+    with the About `Content` import.
+- **Deleted `src/pages/journey.astro`.** The `journey` collection and
+  `TimelineEntry` stay.
+- **Nav:** Projects, Writing, Uses, About, Contact. The home page's "Read my
+  journey" link now goes to `/about#journey`. The hero's "About Me" button
+  went to `/about` already.
+- **Check, matching the guide's 2026-12-13 test:** `npm run build` gave
+  0 errors, 0 warnings and 0 hints, with 33 pages built.
+  - `/about/` renders with title "About | Jared Aiden Wolf", canonical
+    `https://jaredaidenwolf.com/about/` and the new description.
+  - It shows as the active nav item.
+  - The About sections appear as `##` headings, followed by the Journey
+    section with 9 entries.
+  - The sitemap has `/about/` and no `/journey/`.
+  - The only HTML comments in the output are the theme's own, in `<head>`.
+- **For Step 7:**
+  - The 9 sample Journey entries have long MDX bodies full of `##`
+    headings, which make `/about` very long.
+  - Write real entries as a title, a one-line `description` and `skills`,
+    usually with no body, so the timeline stays a quick scan under the
+    prose.

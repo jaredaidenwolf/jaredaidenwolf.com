@@ -1,0 +1,82 @@
+---
+/**
+ * About Page
+ *
+ * Added in setup guide Step 6; the theme has no About page. The About copy
+ * lives in src/data/about.md, and the Journey timeline (formerly its own
+ * /journey page) follows it, so the story and the timeline share one page.
+ *
+ * Route: /about
+ *
+ * @page
+ */
+
+import PageLayout from '../layouts/PageLayout.astro';
+import SEO from '../components/SEO.astro';
+import TimelineEntry from '../components/TimelineEntry.astro';
+import { getCollection, render } from 'astro:content';
+import { pagesConfig } from '../pages.config';
+import { Content } from '../data/about.md';
+
+/** Journey entries, newest first, each with its optional MDX body. */
+const journeyEntries = await Promise.all(
+  (await getCollection('journey'))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+    .map(async (entry) => {
+      const { Content: EntryContent } = await render(entry);
+      const hasContent = Boolean(entry.body && entry.body.trim().length > 0);
+      return { entry, EntryContent, hasContent };
+    })
+);
+---
+
+<PageLayout pageTitle={pagesConfig.about.title}>
+  <SEO
+    slot="head"
+    title={pagesConfig.about.title}
+    description={pagesConfig.about.description}
+    type="website"
+  />
+
+  <div class="prose">
+    <Content />
+  </div>
+
+  {journeyEntries.length > 0 && (
+    <section id="journey" class="journey">
+      <h2>{pagesConfig.journey.heading}</h2>
+      <p class="journey-intro">{pagesConfig.journey.intro}</p>
+      <div class="journey-timeline">
+        {journeyEntries.map(({ entry, EntryContent, hasContent }) => (
+          <TimelineEntry
+            date={entry.data.date}
+            title={entry.data.title}
+            type={entry.data.type}
+            description={entry.data.description}
+            skills={entry.data.skills}
+            hasContent={hasContent}
+          >
+            {hasContent && <EntryContent />}
+          </TimelineEntry>
+        ))}
+      </div>
+    </section>
+  )}
+</PageLayout>
+
+<style>
+  .journey {
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-2xl);
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: var(--space-2xl);
+  }
+
+  .journey-intro {
+    color: var(--color-text-secondary);
+  }
+
+  .journey-timeline {
+    margin-top: 2rem;
+  }
+</style>

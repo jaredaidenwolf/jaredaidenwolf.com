@@ -129,9 +129,9 @@ export const siteConfig = {
     // Decisions: add back with the first real entry (planned with the
     // Second Brain write-up). Until then it's also out of the sitemap.
     { label: 'Writing', href: '/writing' },
-    { label: 'Journey', href: '/journey' },
     { label: 'Uses', href: '/uses' },
-    // About: added in setup guide Step 6, before Contact.
+    // About includes the Journey timeline (merged in setup guide Step 6).
+    { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ],
 } as const;

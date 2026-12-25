@@ -79,13 +79,23 @@ export const pagesConfig = {
   },
   
   /**
-   * Journey timeline page (/journey)
+   * About page (/about), added in setup guide Step 6. The copy itself is
+   * in src/data/about.md; the Journey timeline follows it on the same page.
+   */
+  about: {
+    title: 'About',
+    description: 'Full-stack developer, 25 years in legal data systems, building toward forward deployed engineering.',
+  },
+
+  /**
+   * Journey section of /about. The separate /journey page was merged into
+   * About in Step 6; only heading and intro are used now.
    */
   journey: {
     title: 'Journey - Career Timeline',
     description: 'From 25 years in litigation support to Rails development and AI engineering: the milestones, transitions and lessons along the way.',
     heading: 'Journey',
-    intro: 'Litigation support, digital project management, Hack Reactor, Swiftkick Web, and now AI engineering. This isn\'t a résumé. It\'s the moments that changed how I work.',
+    intro: 'The same story at a glance: the milestones, transitions and things I learned, newest first.',
   },
   
   /**
