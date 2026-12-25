@@ -55,7 +55,7 @@ export const pagesConfig = {
    */
   home: {
     title: 'Home',
-    description: 'Engineering leader specializing in system architecture, technical decision-making, and delivering measurable business impact.',
+    description: 'Full-stack developer building six AI engineering projects in public, each written up with its eval results and what it costs to run.',
   },
   
   /**
@@ -63,9 +63,9 @@ export const pagesConfig = {
    */
   projects: {
     title: 'Projects - Case Studies',
-    description: 'Detailed case studies showcasing problem-solving approach, technical decisions, and measurable impact across various engineering projects.',
+    description: 'Case studies of six AI engineering projects and the Epic Collection Guide: the problem, the decision that mattered, and the eval results and cost per task.',
     heading: 'Projects',
-    intro: 'Case studies that demonstrate how I approach complex problems, make technical decisions, and deliver measurable impact. Each project tells the story of the challenge, the constraints, the decisions made, and the outcomes achieved.',
+    intro: 'One case study per project: the problem, the constraints, the decision that mattered and the alternative I didn\'t take, and how I know it works. Every one ends with a hand-built test set, a score, and what each task costs to run.',
   },
   
   /**
@@ -73,49 +73,39 @@ export const pagesConfig = {
    */
   decisions: {
     title: 'Decisions - Architectural & Technical Choices',
-    description: 'A log of architectural and technical decisions, documenting the context, alternatives considered, and reasoning behind key engineering choices.',
+    description: 'Decision records from my projects: the main architectural call in each, the alternatives I considered, and why I chose what I did.',
     heading: 'Decisions',
-    intro: 'A transparent log of architectural and technical decisions I\'ve made throughout my career. Each entry documents the context, alternatives considered, and the reasoning behind the choice.',
+    intro: 'One record per project: the architectural call that mattered most, the context it was made in, the alternatives I considered, and the reasoning behind the choice.',
   },
   
   /**
    * Journey timeline page (/journey)
    */
   journey: {
-    title: 'Journey - Career Growth & Learning Timeline',
-    description: 'A chronological timeline of my professional journey, highlighting key milestones, learning moments, and career transitions that shaped my growth as an engineer.',
+    title: 'Journey - Career Timeline',
+    description: 'From 25 years in litigation support to Rails development and AI engineering: the milestones, transitions and lessons along the way.',
     heading: 'Journey',
-    intro: 'A timeline of my professional growth and learning progression. This isn\'t a resume—it\'s a story of how I\'ve evolved as an engineer, the pivotal moments that shaped my thinking, and the skills I\'ve developed along the way.',
+    intro: 'Litigation support, digital project management, Hack Reactor, Swiftkick Web, and now AI engineering. This isn\'t a résumé. It\'s the moments that changed how I work.',
   },
   
   /**
    * Writing/blog listing page (/writing)
    */
   writing: {
-    title: 'Writing - Technical Articles & Insights',
-    description: 'Technical articles, insights, and lessons learned from building software systems and solving engineering challenges.',
+    title: 'Writing - Project Write-ups',
+    description: 'Write-ups from six AI engineering projects and the Epic Collection Guide, each with its eval results and what it costs to run.',
     heading: 'Writing',
-    intro: 'Technical articles, insights, and lessons learned from building software systems. I write about architecture decisions, engineering practices, and the challenges of delivering reliable software at scale.',
+    intro: 'I\'m building six AI projects over 34 weeks, plus a real product alongside them. Each one gets a write-up when it\'s done: what I built, the decision that mattered, how I know it works, and what broke. Numbers included.',
   },
 
-  /**
-   * Speaking engagements page (/speaking)
-   */
-  speaking: {
-    title: 'Speaking - Talks & Presentations',
-    description: 'Conference talks, meetup presentations, podcast appearances, and workshops on software engineering, architecture, and technical leadership.',
-    heading: 'Speaking',
-    intro: 'I regularly speak at conferences, meetups, and on podcasts about software architecture, engineering practices, and technical leadership. Here\'s a collection of my talks and presentations.',
-  },
-  
   /**
    * Uses/tools page (/uses)
    */
   uses: {
     title: 'Uses - Tools, Stack & Environment',
-    description: 'A comprehensive list of the tools, technologies, and environment I use for development work.',
+    description: 'The tools, stack and setup I use for development and AI engineering work.',
     heading: 'Uses',
-    intro: 'A transparent look at the tools, technologies, and environment that power my development workflow. This page documents what I use and why, helping other engineers discover useful tools and understand my technical context.',
+    intro: 'What I use day to day, from the editor and terminal to the AI coding tools built into how I work, and why.',
   },
   
   /**
@@ -123,7 +113,7 @@ export const pagesConfig = {
    */
   contact: {
     title: 'Contact - Get in Touch',
-    description: 'Get in touch to discuss opportunities, collaborations, or technical challenges.',
+    description: 'Get in touch about AI engineering, forward deployed roles, or building something together.',
     heading: 'Let\'s Talk',
   },
 } as const;

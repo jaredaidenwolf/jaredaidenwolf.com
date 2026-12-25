@@ -264,3 +264,78 @@ map leaves out:
   though `docs/02-configuration/configuration.md` lists it (1200×630). The
   `favicon*` files and `apple-touch-icon.png` are the theme's too. Replace
   them all in Step 5.
+
+### Step 5: Customize the basics — 2026-12-25
+
+Done, apart from colors and type, which the guide leaves until after launch.
+Jared's decisions are marked (Jared). The sample content stays until Step 7.
+
+- **Nav (`src/config.ts`):** Projects, Writing, Journey, Uses, Contact.
+  - This is the guide's launch nav plus Uses (Jared, Step 4).
+  - About is left out until Step 6, which adds it before Contact.
+  - Decisions and Speaking are out. Comments in the `nav` array say why.
+- **Speaking: page deleted (Jared).** `git rm src/pages/speaking.astro`, and
+  its `pagesConfig.speaking` entry was removed too.
+  - The `speaking` collection and `TalkCard.astro` stay. They're unused,
+    and harmless if left alone.
+  - The sample talks are deleted in Step 7.
+  - To bring Speaking back, restore the page from git history or from the
+    theme repo.
+- **Decisions: hidden until the first real entry (Jared).**
+  - `/decisions/` still builds, but it's out of the nav and out of the
+    sitemap. `astro.config.mjs` now passes `sitemap({ filter })` with a
+    `HIDDEN_SECTIONS = ['/decisions/']` list. Checked against the current
+    `@astrojs/sitemap` docs: `filter(page)` receives the full URL.
+  - **To launch Decisions:** add the nav link, empty `HIDDEN_SECTIONS`, and
+    restore the home page's Recent Decisions section from the theme. The
+    section's CSS is still in `index.astro`.
+- **Home page (`src/pages/index.astro`).** The guide misses this file: its
+  copy is hard-coded here, not in `pages.config.ts`. Changes:
+  - **Rewritten from the planning doc** (the About draft and its
+    positioning), as a draft for Jared to edit:
+    - Hero: "I build systems that handle complexity / so the people using
+      them don't have to."
+    - The subline about six projects, built in public.
+    - The intro paragraphs.
+    - "Problems I Enjoy Solving".
+    - The closing CTA.
+  - **Hero buttons:** "Read the Write-ups" → `/writing` and "About Me" →
+    `/about`. The planning doc says Home should link to About, so
+    `/about` 404s until Step 6.
+  - **Removed:** the Recent Decisions section, the decisions query, and
+    `<Testimonials>` with its import. Testimonials are out of scope in the
+    planning doc. The `testimonials` collection and its sample files go in
+    Step 7.
+  - **Gotcha:** HTML comments (`<!-- -->`) in `.astro` markup are shipped
+    to the browser. Use `{/* */}` for notes that shouldn't be public.
+  - **Still to do in Step 7:** the hero's right column shows featured
+    projects (`featured: true`). Until the Epic Collection Guide case study
+    exists, it shows samples, or nothing once they're deleted. Check the
+    layout then.
+- **Page copy (`src/pages.config.ts`):** rewrote the title, description and
+  intro for home, projects, decisions, journey, writing, uses and contact.
+  - Sources: the planning doc's Site Structure, write-up template and About
+    draft, and the guide's RSS description.
+  - The Writing description reuses that RSS description. The Contact
+    page's hard-coded "I read every email…" line was kept.
+- **Images: theme branding replaced (Jared chose a monogram).**
+  - New `scripts/generate-brand-images.mjs` uses the theme's own `sharp` to
+    write all the files below. Re-run it after changing the name, title or
+    tagline.
+  - `favicon.svg`: a "JAW" monogram, white strokes on `#0a0a0a`, with a
+    blue (`#3b82f6`) bar. The letters are drawn as paths, not font text.
+  - The PNGs: favicon 16, 32, 192 and 512; `apple-touch-icon.png` at 180;
+    `og-image.png` at 1200×630. The preview card shows the monogram, the
+    name, "Full-Stack Developer · AI engineering, built in public" and the
+    domain.
+  - `site.webmanifest`: name "Jared Aiden Wolf", short name "JAW", and the
+    new description.
+  - **No photo:** the guide's "favicon and photo" item doesn't fit this
+    theme, which has no photo slot. `configuration.md` lists only the icons
+    and `og-image.png`.
+- **Check:** `npm run build` gave 0 errors, 0 warnings and 0 hints, with 33
+  pages built (34 before, minus `/speaking/`).
+  - Built nav: Home, Projects, Writing, Journey, Uses, Contact.
+  - The sitemap has no `/speaking/` or `/decisions/` entries.
+  - The built home page has no testimonials or decisions markup.
+  - `og:image` is `https://jaredaidenwolf.com/og-image.png`.

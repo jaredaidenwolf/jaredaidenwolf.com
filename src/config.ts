@@ -126,11 +126,12 @@ export const siteConfig = {
    */
   nav: [
     { label: 'Projects', href: '/projects' },
-    { label: 'Decisions', href: '/decisions' },
-    { label: 'Journey', href: '/journey' },
+    // Decisions: add back with the first real entry (planned with the
+    // Second Brain write-up). Until then it's also out of the sitemap.
     { label: 'Writing', href: '/writing' },
-    { label: 'Speaking', href: '/speaking' },
+    { label: 'Journey', href: '/journey' },
     { label: 'Uses', href: '/uses' },
+    // About: added in setup guide Step 6, before Contact.
     { label: 'Contact', href: '/contact' },
   ],
 } as const;

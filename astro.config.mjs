@@ -33,6 +33,11 @@ import sitemap from '@astrojs/sitemap';
 const { SITE_URL } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
 
 /**
+ * Paths kept out of the sitemap until their section launches.
+ */
+const HIDDEN_SECTIONS = ['/decisions/'];
+
+/**
  * Astro configuration object
  * 
  * Defines all build-time settings, integrations, and optimizations for the site.
@@ -56,7 +61,11 @@ export default defineConfig({
    */
   integrations: [
     mdx(),
-    sitemap(),
+    sitemap({
+      // Sections that exist as pages but aren't launched yet. /decisions/
+      // goes back in with its first real entry.
+      filter: (page) => !HIDDEN_SECTIONS.some((path) => new URL(page).pathname.startsWith(path)),
+    }),
   ],
   
   /**
