@@ -1,12 +1,23 @@
+## Project rules
+
+Read `CLAUDE.md` in this folder first. It holds this project's ground rules,
+stack decisions, and its log of deviations from the setup guide.
+
 ## Development
 
-When starting the dev server, use background mode:
+Start the dev server with:
 
 ```
-astro dev --background
+npm run dev
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+It serves http://localhost:4321 with hot reload. This project is locked to
+Astro 5.16.7, which has no `astro dev --background`, `stop`, `status`, or
+`logs` (those came in later Astro versions). Run `npm run dev` as an
+ordinary background process if you need one, and stop it when you're done.
+
+Run `npm run build` (`astro check && astro build`) to catch schema and type
+errors that the dev server skips.
 
 ## Documentation
 
