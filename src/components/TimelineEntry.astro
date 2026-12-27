@@ -70,6 +70,7 @@ const { date, title, type, description, skills, hasContent = false } = Astro.pro
  * Example output: "January 2024"
  */
 const formattedDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC', // dates are UTC midnight; format them in UTC so the build machine's zone can't shift them
   year: 'numeric',
   month: 'long'
 }).format(date);

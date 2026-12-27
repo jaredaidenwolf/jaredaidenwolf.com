@@ -40,7 +40,7 @@ A few months after my dad died unexpectedly, I got laid off from my DPM job. I w
 
 I enrolled in Hack Reactor. I'd been dabbling with code most of my life, going back to BASIC in the early 80s, but this was the first time I'd had the space to go all in. I've thought about that timing a lot. Attending the bootcamp was the golden lining to a very dark cloud.
 
-That was in 2023. I've been at Swiftkick since, building full-stack features in Rails and JavaScript, writing more documentation than anyone probably expects, and gradually getting clearer about the kind of work I want to do.
+That was in September 2022. I've been at Swiftkick since April 2023, building full-stack features in Rails and JavaScript, writing more documentation than anyone probably expects, and gradually getting clearer about the kind of work I want to do.
 
 ## What I'm building toward
 

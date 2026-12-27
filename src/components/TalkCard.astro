@@ -90,6 +90,7 @@ const {
  * Example output: "June 2024"
  */
 const formattedDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC', // dates are UTC midnight; format them in UTC so the build machine's zone can't shift them
   year: 'numeric',
   month: 'long'
 }).format(date);

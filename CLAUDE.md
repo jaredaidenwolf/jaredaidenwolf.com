@@ -392,3 +392,121 @@ isn't live, so `/journey` needs no redirect.
   - Write real entries as a title, a one-line `description` and `skills`,
     usually with no body, so the timeline stays a quick scan under the
     prose.
+
+### Step 7: Add content — 2026-12-26
+
+Done for this thread. The two posts are being drafted in their own threads
+and worktrees, on branches `post/kickoff` and
+`post/epic-collection-guide-launch` (Jared asked for separate threads to
+iterate in).
+
+- **Sample content deleted:** `git rm` of every tracked sample in projects
+  (8), decisions (6), journey (9), writing (10), speaking (6) and
+  testimonials (2). The `uses` sample became `uses/tools.mdx` (renamed and
+  rewritten).
+  - An untracked draft,
+    `src/content/writing/sanderson-magic-systems-api-design.mdx`, appeared in
+    this checkout during the step. It came from a separate thread ("Sanderson
+    magic as API design"), not this one, so it was left untouched. As a
+    draft, it's left out of production builds.
+- **Empty collections need a `.gitkeep`:** without the folder, the glob
+  loader warns "base directory does not exist", and git doesn't track empty
+  folders, so Cloudflare would hit that too. Added to `decisions`,
+  `speaking`, `testimonials` and `writing`. Two informational messages
+  remain:
+  - The loader prints "No files found matching" for the three collections
+    with no entries.
+  - `getCollection` prints "The collection "decisions" does not exist or is
+    empty" while rendering `/decisions/` and the case study, which queries
+    decisions for its related links.
+  - Neither is a warning: `astro check` reports 0. They go away with each
+    collection's first entry.
+- **Theme fixes (Jared approved):**
+  - **`/writing/` 404'd with no published posts.** `[...page].astro` built
+    `Math.ceil(posts / 5)` pages, which is zero pages for zero posts, so the
+    nav link and the home button pointed at a 404. It's now
+    `Math.max(1, …)`, so the page shows its "No articles published yet"
+    message.
+  - **Dates could shift by a day or a month.** Dates are stored as UTC
+    midnight, and all 7 `Intl.DateTimeFormat` calls formatted them in the
+    build machine's time zone. A local (New York) build showed `2023-01-01`
+    as "December 2022"; Cloudflare's build (UTC) showed "January 2023".
+    Added `timeZone: 'UTC'` to each one.
+  - **Drafts show in `npm run dev` only.** The theme filtered on
+    `draft === false` everywhere, so the guide's "preview the draft locally"
+    workflow (Reference: Publishing a Post) didn't work. Both writing routes
+    now use `import.meta.env.DEV || data.draft === false`. `ArticleCard`
+    takes a `draft` prop and prefixes the date with "Draft ·". Production
+    builds still exclude drafts (checked: the Sanderson draft isn't in
+    `dist/`).
+- **Journey (`src/content/journey/`):** 6 short entries, each with a title,
+  a one-line `description` and `skills`, and no body except Hack Reactor.
+  - Hack Reactor's full curriculum list, from Jared, is in its body, which
+    the timeline shows as an expandable section. Its `skills` keep 7
+    highlights.
+  - RNC is folded into the WTC entry, because they ran at the same time
+    (Jared).
+  - **Dates (Jared, 2026-12-27):**
+    - Litigation support: October 1995. That's Jared's best estimate; he
+      isn't sure of the month.
+    - WTC: December 2006.
+    - DPM: January 2018.
+    - Hack Reactor: September 2022 to February 2023. The schema takes one
+      date, so the entry shows the start, and the description gives the
+      range. The file was renamed `2022-hack-reactor.mdx`.
+    - Swiftkick: April 2023.
+    - Curriculum: 2026-12-12, from the planning doc.
+    - The timeline shows month and year. Each file's YAML comment records
+      where its date came from. Comments in front matter don't ship.
+- **Uses:** three files, in tools → stack → environment order.
+  - **tools:** Claude Code, Codex, T3 Code, Obsidian, TablePlus, OrbStack,
+    Postman.
+  - **stack:** Rails, JavaScript, PostgreSQL, Python/FastAPI, Astro,
+    Cloudflare Workers, Railway, Heroku, and Cloudflare Pages/GitHub Pages.
+    Hosting went in `stack`, because the schema has only three categories.
+  - **environment:** macOS, zsh, asdf, Homebrew, Docker, and Jared's own
+    `laptop` fork and `dotfiles-local`, both public. They were chosen over
+    the thoughtbot originals because they're his actual setup; each
+    description credits thoughtbot.
+  - `uses.astro`'s Environment description changed from "Hardware and
+    workspace setup" to fit a software list.
+  - Every URL was checked to return 200, except postgresql.org, which timed
+    out for curl. That's the canonical URL.
+- **Epic Collection Guide case study:** Phase 0 is live (Jared), so
+  `projects/epic-collection-guide.mdx` was added with `status: ongoing`,
+  `featured: true` and `order: 1`.
+  - Written from the vault's ECG wiki page, the Phase 0 build notes and the
+    Track B overview.
+  - The metrics are from the build notes: 595 volumes in 96 series, 719
+    creators with 2,657 credits, covers for 576 volumes.
+  - No affiliate links: there aren't any (Jared).
+  - **New optional `url` field on projects** (`src/content.config.ts`),
+    shown as a link (hostname ↗) in the case study's meta line
+    (`src/pages/projects/[slug].astro`).
+    - Jared wanted the URL linked. The overview front matter is rendered as
+      plain text, so a Markdown link there would show literally. The MDX
+      body renders at the bottom of the page, which is too late for the
+      live-site link.
+    - The field works for any future project with a demo.
+  - The case study is a draft to reconcile with the launch post. The planning
+    doc publishes it alongside post 2.
+- **Home page:** the hero's right column shows the case study, so the
+  full-width hero proposed for an empty column wasn't needed and wasn't
+  built.
+- **Check:** `npm run build` gave 0 errors, 0 warnings and 0 hints, with
+  9 pages built.
+  - The sitemap lists `/`, `/about/`, `/contact/`, `/projects/`,
+    `/projects/epic-collection-guide/`, `/uses/` and `/writing/`.
+    `/decisions/` builds but stays filtered out.
+  - `/about` shows 6 entries, newest first, with correct months.
+  - `/writing/` shows "0 articles" and its empty-state message.
+  - `/uses` shows 3 sections and 23 items.
+- **Theme wording:** the page stats don't handle singulars, so they read
+  "1 projects · 1 featured" and "1 articles". Left as is.
+- **Repo visibility:** `jaredaidenwolf/jaredaidenwolf.com` and
+  `jaredaidenwolf/epic-collection-guide` are both private. Jared will make
+  both public before launch.
+- **About copy updated (Jared):** "That was in 2023" became "That was in
+  September 2022", and "at Swiftkick since" became "since April 2023", so
+  the prose matches the timeline. The planning doc's About draft (read-only)
+  still says 2023, and its note calls that year "confirmed".

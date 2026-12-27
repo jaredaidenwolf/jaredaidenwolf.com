@@ -64,6 +64,7 @@ const { Content } = await render(decision);
  * Example output: "January 15, 2024"
  */
 const formattedDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC', // dates are UTC midnight; format them in UTC so the build machine's zone can't shift them
   year: 'numeric',
   month: 'long',
   day: 'numeric'

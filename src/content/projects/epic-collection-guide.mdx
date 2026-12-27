@@ -1,0 +1,69 @@
+---
+# Sources (Obsidian vault, read-only): wiki/epic-collection-guide.md,
+# wiki/sources/epic-collection-guide-phase-0-build-notes.md and the Track B project overview.
+# Update after the launch post settles, and after each core phase (search, chatbot, audit).
+title: "Epic Collection Guide"
+role: "Solo developer"
+year: 2026
+duration: "Ongoing since December 2026"
+teamSize: 1
+outcomeSummary: "A live catalog of 595 Marvel Epic Collection volumes, built from Wikipedia, with covers, creators and personal tracking. The base that each AI feature gets added to."
+overview: "epiccollection.guide is a sortable, filterable catalog of the Marvel Epic Collection trade paperback lines, with covers, issue ranges, creators and owned/read/want tracking. I built it because I wanted it as a collector, and it's where I apply each pattern from my AI curriculum to a domain I care about. Phase 0, the site itself with no AI, went live on December 25, 2026."
+problem: "Collectors track these volumes in spreadsheets, and the only comparable guide is a static page last updated in August 2024. Wikipedia has the data, spread across inconsistent tables, with creator names spelled several ways."
+constraints:
+  - "One developer, working evenings alongside a 10-hour-a-week curriculum"
+  - "The source data is Wikipedia tables: inconsistent formatting, missing cells, and rows that change between scrapes"
+  - "Cover images can't be hot-linked; the site has to download and serve its own"
+  - "AI features go in only after the curriculum project that teaches them, so Phase 0 is plain engineering"
+approach: "Build the product first, with no AI: a PostgreSQL schema, a scraping and cleaning pipeline from Wikipedia, a FastAPI app with server-rendered pages, and a deploy to Railway. Every departure from the build guide was logged with its reason, so the guide stayed a fixed reference and the log became the record of what changed."
+keyDecisions:
+  - decision: "Server-rendered Jinja2 pages, Tailwind's standalone CLI and Alpine.js, not a JavaScript single-page app"
+    reasoning: "No Node toolchain and one service to deploy. Personal tracking lives in localStorage, so user accounts can wait for a later phase."
+    alternatives:
+      - "A React front end with a separate JSON API"
+  - decision: "Ingestion refuses bad input instead of guessing"
+    reasoning: "A scrape that lost rows, a row with a missing cell, a hand fix whose source value changed, or an empty file stops the pipeline before it writes anything. A wrong catalog is worse than a stale one."
+    alternatives:
+      - "Best-effort import that logs warnings and carries on"
+  - decision: "Download covers and serve them from the site, named by ISBN"
+    reasoning: "Publisher images can't be hot-linked, and naming by ISBN means a volume switches to a newer printing's cover instead of keeping a stale file."
+    alternatives:
+      - "Hot-link the publisher's images"
+  - decision: "PostgreSQL 18 with pgvector, matching Railway's standard Postgres"
+    reasoning: "Railway's Postgres now ships 18 with pgvector included, which keeps the vector store for Phase 1's semantic search an option inside the same database."
+    alternatives:
+      - "Postgres 17, as the build guide planned, with a separate vector store later"
+techStack:
+  - "Python 3.14"
+  - "uv"
+  - "FastAPI"
+  - "Jinja2"
+  - "SQLAlchemy 2"
+  - "Alembic"
+  - "PostgreSQL 18"
+  - "Tailwind CSS v4"
+  - "Alpine.js"
+  - "Docker"
+  - "Railway"
+impact:
+  metrics:
+    - label: "Volumes"
+      value: "595 in 96 series"
+    - label: "Creators"
+      value: "719, with 2,657 credits"
+    - label: "Covers"
+      value: "576 volumes"
+  qualitative: "The site is live and I use it in place of a spreadsheet. It's also the baseline for the upkeep audit: a time log of keeping the catalog current starts now, and it decides later whether automating that upkeep is worth building."
+learnings:
+  - "A build guide checked on December 13 was already wrong in several places by December 24. Following current docs and logging each change kept the build correct."
+  - "Most of the work was in the data: refusing malformed input, and merging creator names spelled several ways."
+  - "Deploying is its own set of details: stop signals, health checks, draining, proxy headers and seeding a remote database."
+featured: true
+url: "https://epiccollection.guide"
+status: "ongoing"
+order: 1
+---
+
+## What's next
+
+The AI features come in the order the curriculum teaches them: natural-language search first, then an "Ask the Guide" chatbot that answers reading-order questions. Each one gets an evaluation and a write-up, and this page gets updated as they ship.

@@ -91,6 +91,7 @@ const {
   relatedProjects,
   relatedDecisions,
   status,
+  url,
 } = project.data;
 
 // Status display configuration
@@ -169,6 +170,12 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
         )}
         <span class="meta-separator">·</span>
         <span class="meta-item">{readingTime}</span>
+        {url && (
+          <>
+            <span class="meta-separator">·</span>
+            <a class="meta-item" href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname} ↗</a>
+          </>
+        )}
       </div>
       <p class="outcome-summary">{outcomeSummary}</p>
     </header>

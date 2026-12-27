@@ -96,6 +96,9 @@ const projectsCollection = defineCollection({
     /** Whether to feature on homepage */
     featured: z.boolean().default(false),
     
+    /** Live site or demo URL, linked in the case study header (jaredaidenwolf.com addition) */
+    url: z.string().url().optional(),
+    
     /** Project status */
     status: z.enum(['completed', 'ongoing', 'archived']).default('completed'),
     
