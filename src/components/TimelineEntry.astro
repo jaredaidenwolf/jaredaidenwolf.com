@@ -57,11 +57,14 @@ interface Props {
   /** Optional array of skills or technologies associated with this entry */
   skills?: string[];
   
+  /** 'year' shows the year alone, for dates without a known month (jaredaidenwolf.com addition) */
+  datePrecision?: 'month' | 'year';
+  
   /** Whether this entry has expandable content in the slot (default: false) */
   hasContent?: boolean;
 }
 
-const { date, title, type, description, skills, hasContent = false } = Astro.props;
+const { date, title, type, description, skills, datePrecision = 'month', hasContent = false } = Astro.props;
 
 /**
  * Formats the date to show month and year only
@@ -72,7 +75,7 @@ const { date, title, type, description, skills, hasContent = false } = Astro.pro
 const formattedDate = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC', // dates are UTC midnight; format them in UTC so the build machine's zone can't shift them
   year: 'numeric',
-  month: 'long'
+  ...(datePrecision === 'month' && { month: 'long' }),
 }).format(date);
 
 /**

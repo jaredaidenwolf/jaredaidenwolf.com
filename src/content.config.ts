@@ -181,6 +181,10 @@ const journeyCollection = defineCollection({
     /** Date of the timeline entry */
     date: z.coerce.date(),
     
+    /** Show the month and year, or the year alone when the month isn't
+        known (jaredaidenwolf.com addition) */
+    datePrecision: z.enum(['month', 'year']).default('month'),
+    
     /** Entry title */
     title: z.string(),
     

@@ -79,25 +79,16 @@ export const pagesConfig = {
   },
   
   /**
-   * About page (/about), added in setup guide Step 6. The copy itself is
-   * in src/data/about.md; the Journey timeline follows it on the same page.
+   * About page (/about), added in setup guide Step 6. The page is the
+   * Journey timeline, oldest first: a short intro, the entries from
+   * src/content/journey/, then src/data/about.md as the closing section.
    */
   about: {
     title: 'About',
     description: 'Full-stack developer, 25 years in legal data systems, now putting AI to work and measuring whether it helps.',
+    intro: 'Litigation-support data wrangler turned Rails developer, now teaching AI agents how we do things and measuring whether they get it right. Here\'s how I got here.',
   },
 
-  /**
-   * Journey section of /about. The separate /journey page was merged into
-   * About in Step 6; only heading and intro are used now.
-   */
-  journey: {
-    title: 'Journey - Career Timeline',
-    description: 'From 25 years in litigation support to Rails development and AI engineering: the milestones, transitions, and lessons along the way.',
-    heading: 'Journey',
-    intro: 'The same story at a glance: the milestones, transitions, and things I learned, newest first.',
-  },
-  
   /**
    * Writing/blog listing page (/writing)
    */

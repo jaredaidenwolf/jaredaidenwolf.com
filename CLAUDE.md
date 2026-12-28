@@ -666,6 +666,62 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     `{/* */}`. A scan of `dist/` finds no HTML comments after `</head>`.
     The comments inside `<head>` (SEO tags, favicon, theme script) still
     ship, which is normal.
+- **About page restructured: the timeline is the page (Jared).** The
+  1,400-word essay came before the timeline, so most readers would never
+  reach it. Now:
+  - The intro is the old TL;DR plus "Here's how I got here.", in
+    `pagesConfig.about.intro`, shown as the page intro like the other
+    pages. `pagesConfig.journey` was removed, because nothing uses it now.
+  - The timeline runs oldest first (Jared), so it reads as a story. The
+    best parts of the essay moved into the entries. Each description has
+    the main detail, and the longer stories are in "Read more" bodies.
+  - New entries: "It started with baseball cards" (1988, with BASIC; Jared
+    gave the year) and "Launched the Epic Collection Guide" (2026-12-25,
+    linking to the case study and the site).
+  - The WTC entry title is now "World Trade Center litigation", matching
+    the home page. Hack Reactor leaves out the story about Jared's dad
+    (Jared).
+  - `src/data/about.md` holds only "The rest of it" (personal interests)
+    and the links, after the timeline.
+  - Cut: "What I'm building toward" (the home page covers it), the
+    paragraph on planning and documentation, and the opening "Somewhere
+    between…" paragraph. The planning doc keeps the full draft.
+  - Visible text went from about 1,400 words of essay plus the timeline to
+    about 545 words, or 914 with every "Read more" open.
+  - **Theme addition:** an optional journey field,
+    `datePrecision: 'month' | 'year'`, default `'month'`. `TimelineEntry`
+    leaves the month out for `'year'`, so 1988 doesn't show as "January
+    1988".
+  - Home: "Read my journey" now links to `/about`, because the timeline is
+    at the top.
+  - Jared's edits after review: the intro drops "Will catalog
+    anything." and "Has opinions about dragons" (dragons are still in "The
+    rest of it"). Baseball cards spells out
+    *Beckett Baseball Card Monthly* and drops BASIC and the darkroom.
+    BASIC moved to Hack Reactor as "since BASIC in the early '80s".
+    The baseball entry's last line is now "It's still how I work:
+    understand the problem, build the tool, and measure whether it paid
+    off." "Problem" replaces "system" (a card collection isn't a system),
+    and "paid off" links the sale to the eval work.
+    The curriculum entry is titled "Designed my own 34-week AI engineering
+    curriculum", and its Read more opens with how Jared built it: himself,
+    with Claude as a planning partner, drawing on DataCamp career tracks and
+    videos from people working in the industry. The old title read like an
+    enrolled program. The Read more names the two DataCamp career tracks
+    the courses come from, but names (and links) only the primary,
+    Associate AI Engineer for Developers. The secondary track is called
+    "Forward Deployed Engineer", so it's described as "a second track on
+    client-facing engineering", keeping the term off the site (Jared).
+    Litigation support drops "sounds like filing paperwork". WTC says
+    "performance at scale". Swiftkick says "using custom skills". The DPM
+    title adds WordPress. Hack Reactor's description calls it "a software
+    engineering bootcamp", in lowercase, as a description, not the program's name. The curriculum's first project is "a personal
+    knowledge base I can query while I work" (not "from my editor", since
+    Jared queries it from T3). The chatbot "answers questions about the
+    books", not only reading order, here and in the case study.
+  - The ECG entry says "Marvel Epic Collection" only. The old essay also
+    named DC Finest, which the case study and the live catalog don't
+    cover.
 - **Speaking and testimonials collections removed (Jared):** both are out
   of scope, and with no entries the dev server printed a glob-loader
   "No files found" warning for each on every reload. Removed their
