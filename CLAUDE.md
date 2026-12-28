@@ -749,3 +749,10 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   with no dependencies, rather than installing `rehype-external-links`,
   because adding packages needs Jared's OK. After the change, all 36
   external links open in a new tab, so future posts are covered too.
+- **404 page (Jared chose the copy):** the heading is now "Well, you found
+  where it breaks." (a nod to the home headline), with "This page doesn't
+  exist, or it moved. Here's where to go instead:". It stays standalone
+  (the theme's design, with no nav or footer). Below "Back to Home" is a
+  row of links built from `siteConfig.nav`, so a broken link to a post or
+  project still gets the visitor close, and the row stays in sync with the
+  nav.
