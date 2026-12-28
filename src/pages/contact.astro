@@ -23,21 +23,21 @@
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SEO from '../components/SEO.astro';
-import { siteConfig } from '../config';
+import { siteConfig, socialLabels } from '../config';
 import { pagesConfig } from '../pages.config';
 
 /**
  * Filters and formats social links from site configuration
  * 
  * Only includes platforms that have a URL configured (non-empty values).
- * Capitalizes platform names for display (e.g., "github" becomes "Github").
+ * Display names come from socialLabels in config.ts (e.g., "github" becomes "GitHub").
  * 
  * @returns Array of social link objects with platform name and URL
  */
 const socialLinks = Object.entries(siteConfig.social)
   .filter(([_, url]) => url)
   .map(([platform, url]) => ({
-    platform: platform.charAt(0).toUpperCase() + platform.slice(1),
+    platform: socialLabels[platform as keyof typeof socialLabels] ?? platform,
     url
   }));
 ---

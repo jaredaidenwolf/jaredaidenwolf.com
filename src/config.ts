@@ -156,3 +156,16 @@ export type SocialLinks = typeof siteConfig.social;
  * Use this type when working with individual nav items.
  */
 export type NavItem = typeof siteConfig.nav[number];
+
+/**
+ * Display names for social platforms (jaredaidenwolf.com addition).
+ * The theme capitalized the config key ("github" became "Github"), which gets
+ * GitHub and LinkedIn wrong. Used by the footer and the contact page.
+ */
+export const socialLabels: Record<keyof SocialLinks, string> = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  twitter: 'Twitter',
+  mastodon: 'Mastodon',
+  bluesky: 'Bluesky',
+};

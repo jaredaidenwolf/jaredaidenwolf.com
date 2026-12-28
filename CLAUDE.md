@@ -510,3 +510,67 @@ iterate in).
   September 2022", and "at Swiftkick since" became "since April 2023", so
   the prose matches the timeline. The planning doc's About draft (read-only)
   still says 2023, and its note calls that year "confirmed".
+
+### Pre-launch content pass — 2026-12-28
+
+Not a guide step: Jared is reworking the content before Step 9 (deploy).
+
+- **Social labels:** the theme built them from the config key, so the
+  footer and `/contact` showed "Github" and "Linkedin". A `socialLabels` map
+  in `src/config.ts` now supplies the display names for both.
+- **Home hero (`src/pages/index.astro`):**
+  - The name line ("Jared Aiden Wolf · Full-Stack Developer") moved above
+    the headline as an eyebrow, with the same style. The nav has no name or
+    logo, so this line is what says whose site it is.
+  - New headline (Jared chose it from four options): "Find where the
+    process breaks. Build the fix. / Then prove it worked." It describes
+    the forward deployed method, echoing the About page's "finding where it
+    breaks". The subline brings in the AI and gives the proof: "I'm
+    building six AI engineering projects in 34 weeks, in public. Each one
+    ends the same way: a hand-built test set, a score, and what every task
+    costs to run."
+  - The old headline ("I build systems that handle complexity…") is the
+    About page's through-line. It's gone from the hero, but the About page
+    still has it.
+  - Spacing: the eyebrow sits 1rem above the title, and the subline's
+    bottom margin went from 1.5rem to 2rem, matching the gap the name line
+    used to leave above the buttons.
+- **Home intro (Jared chose from four options):** the second sentence now
+  ends "…building and maintaining the data systems behind large cases,
+  including the World Trade Center litigation, where every record had to hold
+  up." The old
+  ending ("where an error wasn't a bug for the next sprint") left readers to
+  guess what an error was. The WTC case is in the Journey timeline. The
+  second paragraph became "putting AI to work inside real teams, and
+  measuring whether it actually helps", because "finding where it breaks…
+  building the tool that fixes it" repeated the new headline.
+- **"Forward deployed" removed from the public copy (Jared):** the term is
+  everywhere right now and can read as a buzzword. It names a job type,
+  not a skill, and clients don't search for it. The site describes the
+  method instead. Changed: home intro paragraph 2 ("Now I'm bringing AI
+  into that kind of work: building it into how real teams operate…"; first
+  drafted as "putting it inside real teams' processes", changed so
+  "process" isn't on the page three times), the About description in `pages.config.ts`,
+  the About TL;DR and body in `src/data/about.md`, and `SITE_AUTHOR_BIO` in
+  `.env` (gitignored; use the new value for Cloudflare's build variable in
+  Step 9). Kept on purpose: the Contact description's "forward deployed
+  roles", so people hiring for that title still feel welcome. The planning
+  doc (read-only) still uses the term; it's Jared's to update.
+- **"Problems I Enjoy Solving" (Jared chose from two options):** the
+  dot-separated line became a `<ul>` of five problems, one per line with a
+  muted dash, so they scan:
+  processes that only one person remembers, data that has to be right the
+  first time, unmeasured AI features, internal tools people work around, and
+  documentation nobody reads until something breaks. The old items were
+  mostly activities, not problems; the first repeated the headline; and
+  "Cataloging things that probably didn't need cataloging" was cut (Jared).
+- **"Let's Work Together":** the line became "If something on this page
+  sounds like a problem your team is facing, I'd like to hear about it."
+  The old question repeated the headline. The new line invites project
+  and consulting work without mentioning job hunting, because Jared's
+  current employer will see the site. "Get in Touch" is now the primary
+  button and comes first, since contact is this section's main action.
+- **Hero button:** "Read the Write-ups" became "Follow Along" (Jared). It
+  picks up "in public" from the subline above it. It still links to
+  `/writing`, which shows its empty state until the kickoff post is
+  published, so publish that post by launch.

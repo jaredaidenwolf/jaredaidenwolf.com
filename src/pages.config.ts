@@ -84,7 +84,7 @@ export const pagesConfig = {
    */
   about: {
     title: 'About',
-    description: 'Full-stack developer, 25 years in legal data systems, building toward forward deployed engineering.',
+    description: 'Full-stack developer, 25 years in legal data systems, now putting AI to work and measuring whether it helps.',
   },
 
   /**

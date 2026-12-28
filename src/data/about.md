@@ -6,7 +6,7 @@
 source: website-and-blog-planning.md, About Page, Draft v2
 ---
 
-**TL;DR:** Litigation-support data wrangler turned Rails developer, now teaching AI agents how we do things and aiming at forward deployed engineering. Will catalog anything. Has opinions about dragons.
+**TL;DR:** Litigation-support data wrangler turned Rails developer, now teaching AI agents how we do things and measuring whether they get it right. Will catalog anything. Has opinions about dragons.
 
 Somewhere between 25 years of wrangling million-document databases and a possibly unhealthy number of Brandon Sanderson novels, I figured out that what I actually love is understanding how systems work — and building tools that make them easier for other people to use.
 
@@ -46,7 +46,7 @@ That was in September 2022. I've been at Swiftkick since April 2023, building fu
 
 The through-line of my whole career — from the baseball card database to the WTC document pipeline to where I am now — is the same thing: building systems that handle complexity so that the people using them don't have to think about it.
 
-The part of that work I enjoy most comes before the build: watching how a process really runs, finding where it breaks, and building the tool that fixes it. That's the work I'm aiming at next, as a forward deployed engineer, and AI is what makes it possible at a new scale. I'm working through a 34-week curriculum of six AI projects, each harder than the last: a personal knowledge base I can query from my editor, a system design assistant, a bug fixer that reads GitHub issues, opens pull requests and is built to resist malicious ones, a multi-agent product research tool, a travel planner orchestrated with LangGraph, and a capstone: an autonomous engineering agent that reads a repository, writes a fix, checks its own failures and opens a PR. I'm building that last one twice, once with LangGraph and once on Anthropic's Claude Agent SDK, and measuring the two against each other.
+The part of that work I enjoy most comes before the build: watching how a process really runs, finding where it breaks, and building the tool that fixes it. That's the work I'm aiming at next, and AI is what makes it possible at a new scale. I'm working through a 34-week curriculum of six AI projects, each harder than the last: a personal knowledge base I can query from my editor, a system design assistant, a bug fixer that reads GitHub issues, opens pull requests and is built to resist malicious ones, a multi-agent product research tool, a travel planner orchestrated with LangGraph, and a capstone: an autonomous engineering agent that reads a repository, writes a fix, checks its own failures and opens a PR. I'm building that last one twice, once with LangGraph and once on Anthropic's Claude Agent SDK, and measuring the two against each other.
 
 Every project ends the same way: a hand-built test set, a score, and what each task costs to run. I write each one up here when it's done, numbers included, because "how do you know it works?" is the question that matters.
 
