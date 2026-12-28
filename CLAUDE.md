@@ -648,3 +648,21 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   links thoughtbot's original (github.com/thoughtbot/laptop) and says he
   uses it as is, with dotfiles-local on top. `dotfiles-local` is still his own repo. This replaces the
   Step 7 note about the fork.
+- **Contact page:**
+  - Description: "Get in touch about a problem your team is facing or
+    building something together." "Forward deployed roles" came out,
+    because Jared's employer will see the site (the same reason as the
+    home page's closing line), and "AI engineering" came out as redundant.
+    The term no longer appears anywhere in the site's copy.
+  - New line above the email address: "Tell me what's breaking, who it
+    affects, and what you've tried so far." The home page's closing line
+    sends people here, and this tells them what to write. A new `.prompt`
+    style puts it between the heading and the address.
+  - HTML comments: the two on Contact and the two in the home page's
+    lower sections are now `{/* */}`, so they don't ship. Correction to
+    Step 6: the build ships more theme comments than the ones in `<head>`.
+    Jared asked for those to go too: the remaining 20 body comments (home
+    page 5, case study page 11, post page 3, 404 page 1) are now
+    `{/* */}`. A scan of `dist/` finds no HTML comments after `</head>`.
+    The comments inside `<head>` (SEO tags, favicon, theme script) still
+    ship, which is normal.

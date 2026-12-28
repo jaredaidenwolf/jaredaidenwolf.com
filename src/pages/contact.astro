@@ -51,9 +51,12 @@ const socialLinks = Object.entries(siteConfig.social)
   />
 
   <main class="contact-page">
-    <!-- Zone 1: Primary Intent -->
+    {/* Zone 1: Primary Intent */}
     <section class="primary-zone">
       <h1>{pagesConfig.contact.heading}</h1>
+      <p class="prompt">
+        Tell me what's breaking, who it affects, and what you've tried so far.
+      </p>
       <a href={`mailto:${siteConfig.author.email}`} class="email-link">
         {siteConfig.author.email}
       </a>
@@ -62,7 +65,7 @@ const socialLinks = Object.entries(siteConfig.social)
       </p>
     </section>
 
-    <!-- Zone 2: Secondary (Social) -->
+    {/* Zone 2: Secondary (Social) */}
     {socialLinks.length > 0 && (
       <section class="secondary-zone">
         <h2>Elsewhere</h2>
@@ -97,6 +100,14 @@ const socialLinks = Object.entries(siteConfig.social)
       color: var(--color-text-muted);
       margin-bottom: 1.5rem;
       letter-spacing: 0.01em;
+    }
+
+    /* What to write about, between the heading and the address (jaredaidenwolf.com addition) */
+    .prompt {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+      margin-bottom: 1rem;
     }
 
     .email-link {

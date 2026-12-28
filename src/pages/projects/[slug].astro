@@ -147,7 +147,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
   />
 
   <main class="case-study">
-    <!-- Case Study Header -->
+    {/* Case Study Header */}
     <header class="case-study-header">
       <div class="header-badges">
         {status && status !== 'completed' && (
@@ -182,7 +182,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       )}
     </header>
 
-    <!-- Overview Section -->
+    {/* Overview Section */}
     <section class="case-study-section">
       <h2>Overview</h2>
       <p>
@@ -195,13 +195,13 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       </p>
     </section>
 
-    <!-- Problem Section -->
+    {/* Problem Section */}
     <section class="case-study-section">
       <h2>Problem</h2>
       <p>{problem}</p>
     </section>
 
-    <!-- Constraints Section -->
+    {/* Constraints Section */}
     <section class="case-study-section">
       <h2>Constraints</h2>
       <ul class="constraints-list">
@@ -211,13 +211,13 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       </ul>
     </section>
 
-    <!-- Approach Section -->
+    {/* Approach Section */}
     <section class="case-study-section">
       <h2>Approach</h2>
       <p>{approach}</p>
     </section>
 
-    <!-- Key Decisions Section -->
+    {/* Key Decisions Section */}
     <section class="case-study-section">
       <h2>Key Decisions</h2>
       <div class="decisions-list">
@@ -243,7 +243,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       </div>
     </section>
 
-    <!-- Tech Stack Section -->
+    {/* Tech Stack Section */}
     <section class="case-study-section">
       <h2>Tech Stack</h2>
       <ul class="tech-stack-list">
@@ -253,7 +253,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       </ul>
     </section>
 
-    <!-- Result/Impact Section -->
+    {/* Result/Impact Section */}
     <section class="case-study-section">
       <h2>Result & Impact</h2>
       
@@ -265,7 +265,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       <p class="impact-qualitative">{impact.qualitative}</p>
     </section>
 
-    <!-- Learnings Section -->
+    {/* Learnings Section */}
     <section class="case-study-section">
       <h2>Learnings</h2>
       <ul class="learnings-list">
@@ -275,14 +275,14 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       </ul>
     </section>
 
-    <!-- Additional MDX Content (if any) -->
+    {/* Additional MDX Content (if any) */}
     {Content && (
       <section class="case-study-content">
         <Content />
       </section>
     )}
 
-    <!-- Related Content -->
+    {/* Related Content */}
     <RelatedContent 
       relatedProjects={relatedProjects} 
       relatedDecisions={relatedDecisions} 

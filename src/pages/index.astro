@@ -70,15 +70,15 @@ const caseSnapshots = featuredProjects.slice(0, 3);
     noSuffix
   />
 
-  <!-- Structured Data for Homepage -->
+  {/* Structured Data for Homepage */}
   <StructuredData type="WebSite" />
   <StructuredData type="Person" />
 
   <main class="home-page">
-    <!-- CASE-FIRST HERO -->
+    {/* CASE-FIRST HERO */}
     <section class="hero">
       <div class="hero-grid">
-        <!-- Left: Value Statement -->
+        {/* Left: Value Statement */}
         <div class="hero-left">
           <p class="hero-meta">
             {siteConfig.author.name} · {siteConfig.author.title}
@@ -96,7 +96,7 @@ const caseSnapshots = featuredProjects.slice(0, 3);
           </div>
         </div>
 
-        <!-- Right: Case Snapshots -->
+        {/* Right: Case Snapshots */}
         <div class="hero-right">
           <div class="case-snapshots">
             {caseSnapshots.map((project) => (
@@ -111,7 +111,7 @@ const caseSnapshots = featuredProjects.slice(0, 3);
       </div>
     </section>
 
-    <!-- Introduction -->
+    {/* Introduction */}
     <section class="introduction">
       <p>
         I'm {siteConfig.author.name}, {siteConfig.author.title.toLowerCase()} at Swiftkick Web. Before that, I spent 25 years in litigation support, building and maintaining the data systems behind large cases, including the World Trade Center litigation, where every record had to hold up.
@@ -126,7 +126,7 @@ const caseSnapshots = featuredProjects.slice(0, 3);
         Restore from the theme (erlandv/case, src/pages/index.astro) along
         with the Decisions nav link and the sitemap entry. */}
 
-    <!-- What I Think About -->
+    {/* What I Think About */}
     <section class="thinking">
       <h2>Problems I Enjoy Solving</h2>
       <ul class="thinking-list">
@@ -138,7 +138,7 @@ const caseSnapshots = featuredProjects.slice(0, 3);
       </ul>
     </section>
 
-    <!-- CTA -->
+    {/* CTA */}
     <section class="cta">
       <h2>Let's Work Together</h2>
       <p>

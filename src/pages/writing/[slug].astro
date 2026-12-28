@@ -126,7 +126,7 @@ function formatDate(date: Date): string {
   />
 
   <main class="article">
-    <!-- Article Header -->
+    {/* Article Header */}
     <header class="article-header">
       <h1>{title}</h1>
       <div class="article-meta">
@@ -153,10 +153,10 @@ function formatDate(date: Date): string {
       )}
     </header>
 
-    <!-- Table of Contents (conditionally rendered if 3+ sections) -->
+    {/* Table of Contents (conditionally rendered if 3+ sections) */}
     <TableOfContents headings={headings} />
 
-    <!-- Article Content -->
+    {/* Article Content */}
     <article class="article-content">
       <Content />
     </article>

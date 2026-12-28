@@ -123,7 +123,7 @@ export const pagesConfig = {
    */
   contact: {
     title: 'Contact - Get in Touch',
-    description: 'Get in touch about AI engineering, forward deployed roles, or building something together.',
+    description: 'Get in touch about a problem your team is facing or building something together.',
     heading: 'Let\'s Talk',
   },
 } as const;
