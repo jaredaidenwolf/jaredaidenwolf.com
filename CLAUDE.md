@@ -666,3 +666,11 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     `{/* */}`. A scan of `dist/` finds no HTML comments after `</head>`.
     The comments inside `<head>` (SEO tags, favicon, theme script) still
     ship, which is normal.
+- **Speaking and testimonials collections removed (Jared):** both are out
+  of scope, and with no entries the dev server printed a glob-loader
+  "No files found" warning for each on every reload. Removed their
+  `content.config.ts` entries, their `.gitkeep` folders, and the two theme
+  components that read them, `TalkCard.astro` and `Testimonials.astro`
+  (nothing used them; `astro check` would fail on a deleted collection).
+  Restore any of it from git history or erlandv/case. Only the
+  `decisions` line remains, until the first decision record.
