@@ -63,9 +63,9 @@ export const pagesConfig = {
    */
   projects: {
     title: 'Projects - Case Studies',
-    description: 'Case studies of six AI engineering projects and the Epic Collection Guide: the problem, the decision that mattered, and the eval results and cost per task.',
+    description: 'Case studies of what I\'ve built: the problem, the decision that mattered, and how I know it worked, including eval scores and cost per task for the AI projects.',
     heading: 'Projects',
-    intro: 'One case study per project: the problem, the constraints, the decision that mattered and the alternative I didn\'t take, and how I know it works. Every one ends with a hand-built test set, a score, and what each task costs to run.',
+    intro: 'Each case study follows the same arc: what was broken, what I built, and how I know it worked. For the AI projects, that proof is a hand-built test set, a score, and the cost per task. The Epic Collection Guide runs alongside them: a live product where each AI technique gets tried on real data, starting from a version with no AI at all.',
   },
   
   /**

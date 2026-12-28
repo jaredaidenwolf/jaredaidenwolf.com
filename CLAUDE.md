@@ -574,3 +574,19 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   picks up "in public" from the subline above it. It still links to
   `/writing`, which shows its empty state until the kickoff post is
   published, so publish that post by launch.
+- **Projects page (`pages.config.ts`):**
+  - Intro (Jared chose from three options): "Each case study follows the
+    same arc: what was broken, what I built, and how I know it worked. For
+    the AI projects, that proof is a hand-built test set, a score, and the
+    cost per task." It follows the home headline's structure. The old intro
+    promised an eval score for every project, which the Epic Collection
+    Guide, the only case study at launch, doesn't have. It also repeated
+    the home subline.
+  - Description: "Case studies of what I've built…". The old one described
+    six AI projects that don't exist yet.
+  - Intro, third sentence (Jared): "The Epic Collection Guide runs
+    alongside them: a live product where each AI technique gets tried on
+    real data, starting from a version with no AI at all." Without it, the
+    only card on the page was a comics catalog under copy about eval
+    scores. The sentence explains its role: it's where the curriculum's AI
+    features land, and it launched with no AI.
