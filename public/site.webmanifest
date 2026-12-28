@@ -4,8 +4,8 @@
   "description": "Full-stack developer building six AI engineering projects in public, each written up with its eval results and what it costs to run.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#0D1526",
+  "theme_color": "#0D1526",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -2,24 +2,27 @@
 
 :root {
   /* Color System - Dark Mode Default */
-  --color-bg: #0a0a0a;
-  --color-bg-secondary: #111111;
-  --color-bg-elevated: #1a1a1a;
-  --color-text: #e5e5e5;
-  --color-text-secondary: #a3a3a3;
-  --color-text-muted: #737373;
-  --color-border: #262626;
-  --color-border-subtle: #1f1f1f;
-  --color-accent: #3b82f6;
-  --color-accent-hover: #60a5fa;
-  --color-accent-muted: rgba(59, 130, 246, 0.15);
-  --color-accent-glow: rgba(59, 130, 246, 0.25);
+  /* jaredaidenwolf.com: navy palette (pre-launch content pass), based on
+     #0D1526. The grays are tinted toward the navy; the accent is a shade
+     lighter than the theme's blue so it holds contrast on navy (7.2:1). */
+  --color-bg: #0D1526;
+  --color-bg-secondary: #111B2F;
+  --color-bg-elevated: #17233B;
+  --color-text: #E6EAF2;
+  --color-text-secondary: #A3AEC2;
+  --color-text-muted: #7A869C;
+  --color-border: #22304A;
+  --color-border-subtle: #1A2640;
+  --color-accent: #60A5FA;
+  --color-accent-hover: #93C5FD;
+  --color-accent-muted: rgba(96, 165, 250, 0.15);
+  --color-accent-glow: rgba(96, 165, 250, 0.25);
   
   /* Gradient Colors */
-  --gradient-text: linear-gradient(135deg, #e5e5e5 0%, #a3a3a3 100%);
-  --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-  --gradient-card: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
-  --gradient-border: linear-gradient(135deg, rgba(59, 130, 246, 0.5) 0%, rgba(139, 92, 246, 0.5) 100%);
+  --gradient-text: linear-gradient(135deg, #E6EAF2 0%, #A3AEC2 100%);
+  --gradient-accent: linear-gradient(135deg, #60A5FA 0%, #8b5cf6 100%);
+  --gradient-card: linear-gradient(135deg, rgba(96, 165, 250, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+  --gradient-border: linear-gradient(135deg, rgba(96, 165, 250, 0.5) 0%, rgba(139, 92, 246, 0.5) 100%);
   
   /* Spacing System */
   --space-xs: 0.25rem;    /* 4px */

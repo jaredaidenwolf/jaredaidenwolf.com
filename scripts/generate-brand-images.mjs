@@ -14,9 +14,11 @@
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
 
-const BG = '#0a0a0a'; // matches site.webmanifest's theme_color
+const BG = '#0D1526'; // the site's navy background; matches site.webmanifest's theme_color
 const FG = '#ffffff';
-const ACCENT = '#3b82f6'; // the theme's accent blue
+const ACCENT = '#60A5FA'; // the site's dark-mode accent
+const SURFACE = '#17233B'; // --color-bg-elevated
+const SECONDARY = '#A3AEC2'; // --color-text-secondary
 
 // "JAW" on a 64×64 grid, as stroked paths.
 const monogramPaths = `
@@ -37,11 +39,11 @@ const monogramSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"
 const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${BG}" />
   <g transform="translate(96 96) scale(2.5)">
-    <rect width="64" height="64" rx="12" fill="#161616" />${monogramPaths}
+    <rect width="64" height="64" rx="12" fill="${SURFACE}" />${monogramPaths}
   </g>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="${FG}">
     <text x="96" y="370" font-size="76" font-weight="700" letter-spacing="-1.5">Jared Aiden Wolf</text>
-    <text x="96" y="430" font-size="36" fill="#a3a3a3">Full-Stack Developer · AI engineering, built in public</text>
+    <text x="96" y="430" font-size="36" fill="${SECONDARY}">Full-Stack Developer · AI engineering, built in public</text>
     <text x="96" y="534" font-size="30" fill="${ACCENT}">jaredaidenwolf.com</text>
   </g>
 </svg>

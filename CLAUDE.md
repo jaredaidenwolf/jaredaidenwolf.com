@@ -756,3 +756,29 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   row of links built from `siteConfig.nav`, so a broken link to a post or
   project still gets the visitor close, and the row stays in sync with the
   nav.
+- **Colors: navy dark palette (Jared).** This departs from the guide,
+  which leaves colors and type until after launch. The dark palette is
+  based on `#0D1526`, the background of Jared's T3 Code theme. A side-by-side
+  preview against the theme default was shown before the change.
+  - `src/styles/global.css` (`:root`): background `#0D1526`, secondary
+    `#111B2F`, elevated `#17233B`, borders `#22304A` / `#1A2640`. Text is
+    `#E6EAF2` / `#A3AEC2` / `#7A869C`, cool grays so they don't look
+    off against navy.
+  - Accent `#60A5FA` (hover `#93C5FD`), one shade lighter than the theme's
+    `#3b82f6`. On navy, the old blue is 4.95:1 and the new one is 7.2:1.
+    Contrast on the navy background: text 15:1, secondary 8.2:1, muted
+    5:1 (the theme's muted gray was 4.2:1 on black). The Journey badges
+    (green and amber) and the case study status green are 7–8.5:1, so
+    they're unchanged.
+  - The gradient tokens now start from the new accent and text colors. No
+    page uses them today.
+  - Also updated: the 404 page's own copy of the dark variables, and
+    `theme-color` in `BaseLayout.astro`.
+  - **Light mode is unchanged:** neutral white and grays, with the theme's
+    `#2563eb` accent (Jared).
+  - Brand images and manifest (Jared): `scripts/generate-brand-images.mjs`
+    now uses the navy background, the `#60A5FA` accent for the monogram bar
+    and the domain, the elevated navy for the OG card's monogram tile, and
+    the secondary gray for the tagline. All seven images were regenerated.
+    `site.webmanifest`'s `theme_color` and `background_color` are
+    `#0D1526`.
