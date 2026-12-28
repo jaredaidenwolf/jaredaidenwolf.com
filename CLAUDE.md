@@ -712,6 +712,13 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     Associate AI Engineer for Developers. The secondary track is called
     "Forward Deployed Engineer", so it's described as "a second track on
     client-facing engineering", keeping the term off the site (Jared).
+    Projects 3 and 6 were reworded so they don't read as the same thing:
+    the bug fixer is a narrow pipeline for small issues (sandboxed fix,
+    PR, resists malicious bug reports), and the capstone is an agent that
+    takes any task, plans, and revises when its changes fail. Source: the
+    vault's curriculum notes 03 and 06.
+    No divider line above "The rest of it" (Jared); its heading and top
+    margin separate it from the timeline.
     Litigation support drops "sounds like filing paperwork". WTC says
     "performance at scale". Swiftkick says "using custom skills". The DPM
     title adds WordPress. Hack Reactor's description calls it "a software
