@@ -590,3 +590,16 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     only card on the page was a comics catalog under copy about eval
     scores. The sentence explains its role: it's where the curriculum's AI
     features land, and it launched with no AI.
+- **Case study live-site link moved (Jared):** Step 7 put the link in
+  the meta line under the title (status, role, year, reading time), where
+  it broke how the row reads. The `url` field stays, and is now used in
+  two places:
+  - A "Visit the live site ↗" button under the outcome summary. It copies
+    the home page's `.btn-primary` style, because Astro scopes styles to
+    each page, so the home page's class isn't available here.
+  - The hostname is linked where it appears in the overview.
+    `[slug].astro` splits the overview text on the hostname and inserts
+    the link. The overview stays plain text, with no HTML or Markdown in
+    the content. A project whose overview doesn't mention its hostname
+    gets just the button.
+  - Both open in a new tab.

@@ -94,6 +94,11 @@ const {
   url,
 } = project.data;
 
+// Live site link (jaredaidenwolf.com addition): link the hostname wherever
+// the plain-text overview mentions it, so the content needs no HTML.
+const liveHost = url ? new URL(url).hostname : undefined;
+const overviewParts = liveHost ? overview.split(liveHost) : [overview];
+
 // Status display configuration
 const statusConfig = {
   completed: { label: 'Completed', class: 'status--completed' },
@@ -170,20 +175,24 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
         )}
         <span class="meta-separator">·</span>
         <span class="meta-item">{readingTime}</span>
-        {url && (
-          <>
-            <span class="meta-separator">·</span>
-            <a class="meta-item" href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname} ↗</a>
-          </>
-        )}
       </div>
       <p class="outcome-summary">{outcomeSummary}</p>
+      {url && (
+        <a class="live-site-btn" href={url} target="_blank" rel="noopener noreferrer">Visit the live site ↗</a>
+      )}
     </header>
 
     <!-- Overview Section -->
     <section class="case-study-section">
       <h2>Overview</h2>
-      <p>{overview}</p>
+      <p>
+        {overviewParts.map((part, i) => (
+          <>
+            {i > 0 && <a href={url} target="_blank" rel="noopener noreferrer">{liveHost}</a>}
+            {part}
+          </>
+        ))}
+      </p>
     </section>
 
     <!-- Problem Section -->
@@ -351,6 +360,24 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       font-size: 1.125rem;
       line-height: 1.6;
       color: var(--color-text-secondary);
+    }
+
+    /* Matches the home page's .btn-primary (jaredaidenwolf.com addition) */
+    .live-site-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--color-text);
+      color: var(--color-bg);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: opacity 0.2s ease;
+    }
+
+    .live-site-btn:hover {
+      opacity: 0.85;
     }
 
     .case-study-section {
