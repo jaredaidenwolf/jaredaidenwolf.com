@@ -785,3 +785,17 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     the secondary gray for the tagline. All seven images were regenerated.
     `site.webmanifest`'s `theme_color` and `background_color` are
     `#0D1526`.
+- **Home page widths (Jared):** the intro, "Problems I Enjoy Solving",
+  and the "Let's Work Together" text now share one 680px measure (about
+  75 characters a line at the intro's size). The theme used 600, 680, and
+  500px, so the three left-aligned blocks ended at different places. Full
+  width was considered and rejected: the 1100px container would make lines
+  of about 120–130 characters, too long to read comfortably.
+- **No lone last word, site-wide (Jared):** at 680px, the home intro's
+  first paragraph ended with "up." alone on its last line.
+  `src/styles/global.css` now sets `text-wrap: pretty` on `p`, `li`, `dd`,
+  `blockquote`, and `figcaption`, so the browser rebalances a block's last
+  lines; the paragraph now ends on "hold up.". The standalone 404 page
+  doesn't load `global.css`, so its description sets the same rule.
+  Headings are unchanged. Chrome and Safari support it. Browsers without
+  support wrap as before, so nothing breaks.

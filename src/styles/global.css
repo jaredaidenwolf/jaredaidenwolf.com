@@ -125,6 +125,17 @@ body {
   min-height: 100vh;
 }
 
+/* Don't end a paragraph or list item on one short word: the browser
+   rebalances the last lines. Browsers without support wrap normally
+   (jaredaidenwolf.com change). */
+p,
+li,
+dd,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
+
 /* Links */
 a {
   color: var(--color-accent);

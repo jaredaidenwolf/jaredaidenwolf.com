@@ -291,8 +291,11 @@ const caseSnapshots = featuredProjects.slice(0, 3);
       line-height: 1.5;
     }
 
+    /* The intro, the problems list, and the CTA text share one 680px
+       measure (about 75 characters a line), so their right edges line up
+       (jaredaidenwolf.com change; the theme used 600, 680, and 500px). */
     .introduction {
-      max-width: 600px;
+      max-width: 680px;
       margin-bottom: 5rem;
       font-size: 1.125rem;
       line-height: 1.7;
@@ -413,7 +416,7 @@ const caseSnapshots = featuredProjects.slice(0, 3);
       font-size: 1rem;
       color: var(--color-text-secondary);
       margin-bottom: 1.5rem;
-      max-width: 500px;
+      max-width: 680px;
       line-height: 1.6;
     }
 
