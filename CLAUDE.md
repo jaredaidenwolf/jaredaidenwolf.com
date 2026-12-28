@@ -737,3 +737,15 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   (nothing used them; `astro check` would fail on a deleted collection).
   Restore any of it from git history or erlandv/case. Only the
   `decisions` line remains, until the first decision record.
+- **External links open in a new tab, site-wide (Jared):** a check of
+  `dist/` found 34 external links in `.astro` templates that already had
+  `target="_blank"`, and 2 from Markdown content that didn't (the
+  epiccollection.guide and DataCamp links in the About timeline). New
+  `src/plugins/rehype-external-links.mjs`, registered in
+  `astro.config.mjs` under `markdown.rehypePlugins` (MDX inherits it),
+  adds `target="_blank"` and `rel="noopener noreferrer"` to every
+  absolute http(s) link to another host in Markdown and MDX. Internal
+  links, anchors, and `mailto:` are unchanged. It was written in-house,
+  with no dependencies, rather than installing `rehype-external-links`,
+  because adding packages needs Jared's OK. After the change, all 36
+  external links open in a new tab, so future posts are covered too.

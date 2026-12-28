@@ -23,6 +23,7 @@ import { defineConfig, envField } from 'astro/config';
 import { loadEnv } from 'vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import rehypeExternalLinks from './src/plugins/rehype-external-links.mjs';
 
 /**
  * Load environment variables from .env file
@@ -146,13 +147,18 @@ export default defineConfig({
   /**
    * Markdown configuration
    * 
-   * Configures markdown processing and syntax highlighting.
+   * Configures markdown processing and syntax highlighting. MDX inherits
+   * these settings, including the rehype plugin.
+   * 
+   * External links (jaredaidenwolf.com addition): links to other sites open
+   * in a new tab. See src/plugins/rehype-external-links.mjs.
    * 
    * Shiki Configuration:
    * - Theme: GitHub Dark for consistent code highlighting
    * - Wrap: Enables line wrapping for long code lines
    */
   markdown: {
+    rehypePlugins: [[rehypeExternalLinks, { siteUrl: SITE_URL }]],
     shikiConfig: {
       theme: 'github-dark',
       wrap: true
