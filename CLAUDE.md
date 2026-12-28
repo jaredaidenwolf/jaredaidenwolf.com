@@ -644,3 +644,7 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   Summation, Ringtail…") need no change. Not touched: the post drafts
   from other threads, and the planning doc (read-only).
   The earlier entries in this log got the same fix (24 lists).
+- **Uses, `laptop` (Jared):** Jared no longer uses his fork. The entry now
+  links thoughtbot's original (github.com/thoughtbot/laptop) and says he
+  uses it as is, with dotfiles-local on top. `dotfiles-local` is still his own repo. This replaces the
+  Step 7 note about the fork.
