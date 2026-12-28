@@ -603,3 +603,21 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     the content. A project whose overview doesn't mention its hostname
     gets just the button.
   - Both open in a new tab.
+- **Writing page intro (Jared chose from three options):** "A running log
+  of building in public: what I'm working on, what broke along the way,
+  and what I learned from it, plus the occasional tangent. The finished
+  results live on the Projects page; this is how they got made." The old
+  intro called every post a project write-up. The first posts (kickoff,
+  the Epic Collection Guide launch and the Sanderson essay) aren't, and
+  the old wording overlapped the Projects page's arc. "Plus the occasional
+  tangent" makes room for posts like the Sanderson essay.
+- **Writing page title, description and count (Jared):**
+  - The title is now "Writing - Building in Public" (it was "Project
+    Write-ups").
+  - The description is now "Notes from building six AI engineering
+    projects and the Epic Collection Guide in public…".
+  - The count line says "1 article" for a single post. The "Showing
+    1–5 of N articles" form only appears with more than one page, so N is
+    always above 1 there.
+  - The Projects page count got the same fix: "1 project · 1 featured",
+    not "1 projects". That closes the singulars note from Step 7.

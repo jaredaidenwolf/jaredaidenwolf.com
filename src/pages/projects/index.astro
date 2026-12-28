@@ -79,7 +79,7 @@ const featuredCount = sortedProjects.filter(p => p.data.featured).length;
       <p class="page-intro">
         {pagesConfig.projects.intro}
       </p>
-      <PageStats text={`${totalProjects} projects · ${featuredCount} featured`} />
+      <PageStats text={`${totalProjects} ${totalProjects === 1 ? 'project' : 'projects'} · ${featuredCount} featured`} />
     </header>
 
     {sortedProjects.length > 0 ? (

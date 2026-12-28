@@ -102,10 +102,10 @@ export const pagesConfig = {
    * Writing/blog listing page (/writing)
    */
   writing: {
-    title: 'Writing - Project Write-ups',
-    description: 'Write-ups from six AI engineering projects and the Epic Collection Guide, each with its eval results and what it costs to run.',
+    title: 'Writing - Building in Public',
+    description: 'Notes from building six AI engineering projects and the Epic Collection Guide in public: what I built, what broke, and what I learned, numbers included.',
     heading: 'Writing',
-    intro: 'I\'m building six AI projects over 34 weeks, plus a real product alongside them. Each one gets a write-up when it\'s done: what I built, the decision that mattered, how I know it works, and what broke. Numbers included.',
+    intro: 'A running log of building in public: what I\'m working on, what broke along the way, and what I learned from it, plus the occasional tangent. The finished results live on the Projects page; this is how they got made.',
   },
 
   /**

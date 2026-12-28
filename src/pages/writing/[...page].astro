@@ -117,7 +117,7 @@ const pageTitle = currentPage === 1
       </p>
       <PageStats text={totalPages > 1 
         ? `Showing ${(currentPage - 1) * postsPerPage + 1}–${Math.min(currentPage * postsPerPage, totalArticles)} of ${totalArticles} articles`
-        : `${totalArticles} articles`
+        : `${totalArticles} ${totalArticles === 1 ? 'article' : 'articles'}`
       } />
     </header>
 
