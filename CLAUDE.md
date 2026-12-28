@@ -621,3 +621,18 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     always above 1 there.
   - The Projects page count got the same fix: "1 project · 1 featured",
     not "1 projects". That closes the singulars note from Step 7.
+- **Uses page:**
+  - Intro (Jared chose from three options): "What I build with right now.
+    AI coding agents do much of the typing; the rest of this list is how I
+    steer them, check their work, and ship it." The old intro promised an
+    editor and terminal the list didn't have, and a "why" for every item.
+  - Tools: added Rex (Superlogical's terminal, from the makers of Ghostty;
+    in invite-only beta), which was missed in Step 7. T3 Code's description
+    now says it replaced Jared's editor.
+  - **Tech Stack section removed (Jared):** `stack.mdx` deleted. Each case
+    study lists its own stack, backed by the work, and a framework list
+    reads like a résumé and goes stale as the curriculum changes stacks.
+    Rails, which no case study shows yet, is still on the About page.
+    `uses.astro` is unchanged: it skips empty categories, so restoring
+    `stack.mdx` brings the section back. The title and description no
+    longer mention a stack.

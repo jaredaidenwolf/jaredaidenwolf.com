@@ -112,10 +112,10 @@ export const pagesConfig = {
    * Uses/tools page (/uses)
    */
   uses: {
-    title: 'Uses - Tools, Stack & Environment',
-    description: 'The tools, stack and setup I use for development and AI engineering work.',
+    title: 'Uses - Tools & Environment',
+    description: 'The tools and setup I use for development and AI engineering work.',
     heading: 'Uses',
-    intro: 'What I use day to day, from the editor and terminal to the AI coding tools built into how I work, and why.',
+    intro: 'What I build with right now. AI coding agents do much of the typing; the rest of this list is how I steer them, check their work, and ship it.',
   },
   
   /**
