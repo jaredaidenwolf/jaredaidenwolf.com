@@ -7,8 +7,8 @@ role: "Solo developer"
 year: 2026
 duration: "Ongoing since December 2026"
 teamSize: 1
-outcomeSummary: "A live catalog of 595 Marvel Epic Collection volumes, built from Wikipedia, with covers, creators and personal tracking. The base that each AI feature gets added to."
-overview: "epiccollection.guide is a sortable, filterable catalog of the Marvel Epic Collection trade paperback lines, with covers, issue ranges, creators and owned/read/want tracking. I built it because I wanted it as a collector, and it's where I apply each pattern from my AI curriculum to a domain I care about. Phase 0, the site itself with no AI, went live on December 25, 2026."
+outcomeSummary: "A live catalog of 595 Marvel Epic Collection volumes, built from Wikipedia, with covers, creators, and personal tracking. The base that each AI feature gets added to."
+overview: "epiccollection.guide is a sortable, filterable catalog of the Marvel Epic Collection trade paperback lines, with covers, issue ranges, creators, and owned/read/want tracking. I built it because I wanted it as a collector, and it's where I apply each pattern from my AI curriculum to a domain I care about. Phase 0, the site itself with no AI, went live on December 25, 2026."
 problem: "Collectors track these volumes in spreadsheets, and the only comparable guide is a static page last updated in August 2024. Wikipedia has the data, spread across inconsistent tables, with creator names spelled several ways."
 constraints:
   - "One developer, working evenings alongside a 10-hour-a-week curriculum"
@@ -17,7 +17,7 @@ constraints:
   - "AI features go in only after the curriculum project that teaches them, so Phase 0 is plain engineering"
 approach: "Build the product first, with no AI: a PostgreSQL schema, a scraping and cleaning pipeline from Wikipedia, a FastAPI app with server-rendered pages, and a deploy to Railway. Every departure from the build guide was logged with its reason, so the guide stayed a fixed reference and the log became the record of what changed."
 keyDecisions:
-  - decision: "Server-rendered Jinja2 pages, Tailwind's standalone CLI and Alpine.js, not a JavaScript single-page app"
+  - decision: "Server-rendered Jinja2 pages, Tailwind's standalone CLI, and Alpine.js, not a JavaScript single-page app"
     reasoning: "No Node toolchain and one service to deploy. Personal tracking lives in localStorage, so user accounts can wait for a later phase."
     alternatives:
       - "A React front end with a separate JSON API"
@@ -57,7 +57,7 @@ impact:
 learnings:
   - "A build guide checked on December 13 was already wrong in several places by December 24. Following current docs and logging each change kept the build correct."
   - "Most of the work was in the data: refusing malformed input, and merging creator names spelled several ways."
-  - "Deploying is its own set of details: stop signals, health checks, draining, proxy headers and seeding a remote database."
+  - "Deploying is its own set of details: stop signals, health checks, draining, proxy headers, and seeding a remote database."
 featured: true
 url: "https://epiccollection.guide"
 status: "ongoing"

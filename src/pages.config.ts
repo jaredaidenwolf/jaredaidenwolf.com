@@ -93,9 +93,9 @@ export const pagesConfig = {
    */
   journey: {
     title: 'Journey - Career Timeline',
-    description: 'From 25 years in litigation support to Rails development and AI engineering: the milestones, transitions and lessons along the way.',
+    description: 'From 25 years in litigation support to Rails development and AI engineering: the milestones, transitions, and lessons along the way.',
     heading: 'Journey',
-    intro: 'The same story at a glance: the milestones, transitions and things I learned, newest first.',
+    intro: 'The same story at a glance: the milestones, transitions, and things I learned, newest first.',
   },
   
   /**

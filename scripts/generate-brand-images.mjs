@@ -67,4 +67,4 @@ for (const [name, size] of Object.entries(pngSizes)) {
 
 await sharp(Buffer.from(ogSvg)).png().toFile(out('og-image.png').pathname);
 
-console.log('Wrote favicon.svg, %s and og-image.png to public/', Object.keys(pngSizes).join(', '));
+console.log('Wrote favicon.svg, %s, and og-image.png to public/', Object.keys(pngSizes).join(', '));

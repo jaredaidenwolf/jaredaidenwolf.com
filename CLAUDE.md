@@ -13,7 +13,7 @@ static assets.
   It was checked and tested on 2026-12-13.
 - **Planning doc:** `/Users/jaredaidenwolf/Obsidian/ai-engineering/jaredaidenwolf.com/website-and-blog-planning.md`
   covers content and positioning. Read it when a step needs copy, such as the
-  About page, nav or page intros.
+  About page, nav, or page intros.
 
 Both files live in Jared's Obsidian vault. **Never edit them.** If one is
 wrong or out of date, tell Jared. Record the difference in the
@@ -43,7 +43,7 @@ corrected here.
   plan to do, make the changes, and run the guide's checks. Then summarise what
   changed and how it differed from the guide, and **stop** so Jared can review
   and commit.
-- **Don't commit, push or open PRs** unless asked. Don't install tools, or
+- **Don't commit, push, or open PRs** unless asked. Don't install tools, or
   create accounts or services (GitHub repo, Cloudflare Worker, DNS), without
   asking.
 - **Watch for version drift.** Before following the guide's commands, check
@@ -74,7 +74,7 @@ npm run preview   # serve the production build
 
 ## CLAUDE.md and AGENTS.md
 
-`create-astro` added `AGENTS.md`, the cross-tool file that Codex, Cursor and
+`create-astro` added `AGENTS.md`, the cross-tool file that Codex, Cursor, and
 others read. Claude Code reads `CLAUDE.md`, so the two files split the work:
 
 - `AGENTS.md` holds the generic Astro guidance: dev server commands and
@@ -145,7 +145,7 @@ Done, with these differences from the guide:
   about the version, and added a pointer to this file.
 - **Not in the guide:** `npm audit` reports 34 advisories (2 critical,
   26 high, 4 moderate, 2 low). Most are in build-time tooling (vite, rollup,
-  the language server). The fixes for the `astro`, `@astrojs/mdx` and `sharp`
+  the language server). The fixes for the `astro`, `@astrojs/mdx`, and `sharp`
   advisories need major upgrades, which conflict with the 5.16.7 lock. Nothing
   has been changed yet. Decide before launch whether to run a non-breaking
   `npm audit fix` or `npm update` (within 5.x), followed by a rebuild.
@@ -191,7 +191,7 @@ which `git check-ignore` confirms.
 - **Check, not required by the guide:** `npm run build` gave 0 errors and
   0 warnings, with 34 pages built. There are no "Your Name", `example.com` or
   `username` placeholders left in `dist/`. The canonical URL, sitemap,
-  title, social links and `mailto:` all use the new values.
+  title, social links, and `mailto:` all use the new values.
 - **Left for Step 5:** the home intro still ends "…focused on building
   systems that move real business metrics". That text is hard-coded in
   `src/pages/index.astro`, not in `.env`, so it needs rewriting with the page
@@ -209,10 +209,10 @@ so no second server was started. The check was run against his server
 - It started at 13:42, after the last `.env` edit at 13:41, so it's serving
   the current values. (Unverified whether the dev server picks up `.env`
   edits without a restart; to be safe, restart it after editing `.env`.)
-- `/`, `/contact/`, `/writing/` and `/projects/` return 200. `/about/`
+- `/`, `/contact/`, `/writing/`, and `/projects/` return 200. `/about/`
   returns 404, as expected, because the page is added in Step 6. The home
   page serves the Step 2 values: "Jared Aiden Wolf · Full-Stack Developer",
-  GitHub, LinkedIn and the `mailto:` link.
+  GitHub, LinkedIn, and the `mailto:` link.
 - **Found:** the home page shows the theme's sample **testimonials**, from
   `src/content/testimonials/`, including links to fictional LinkedIn
   profiles (`sarahchen`, `michaelrodriguez`). The planning doc says
@@ -252,7 +252,7 @@ map leaves out:
     Speaking stays hidden.
 - **Found: "hidden" doesn't mean gone.** Taking a page out of `nav` doesn't
   stop Astro building it. The current sitemap lists `/speaking/` and all
-  sample decisions, projects and posts. To keep Speaking off the live site,
+  sample decisions, projects, and posts. To keep Speaking off the live site,
   deleting its sample entries isn't enough, because `/speaking/` would still
   build as an empty page in the sitemap. Remove `src/pages/speaking.astro`,
   or exclude it from the sitemap. `/decisions/` has the same problem until
@@ -312,28 +312,28 @@ Jared's decisions are marked (Jared). The sample content stays until Step 7.
     projects (`featured: true`). Until the Epic Collection Guide case study
     exists, it shows samples, or nothing once they're deleted. Check the
     layout then.
-- **Page copy (`src/pages.config.ts`):** rewrote the title, description and
-  intro for home, projects, decisions, journey, writing, uses and contact.
-  - Sources: the planning doc's Site Structure, write-up template and About
-    draft, and the guide's RSS description.
+- **Page copy (`src/pages.config.ts`):** rewrote the title, description, and
+  intro for home, projects, decisions, journey, writing, uses, and contact.
+  - Sources: the planning doc's Site Structure, write-up template, and About
+    draft, plus the guide's RSS description.
   - The Writing description reuses that RSS description. The Contact
     page's hard-coded "I read every email…" line was kept.
 - **Images: theme branding replaced (Jared chose a monogram).**
   - New `scripts/generate-brand-images.mjs` uses the theme's own `sharp` to
-    write all the files below. Re-run it after changing the name, title or
+    write all the files below. Re-run it after changing the name, title, or
     tagline.
   - `favicon.svg`: a "JAW" monogram, white strokes on `#0a0a0a`, with a
     blue (`#3b82f6`) bar. The letters are drawn as paths, not font text.
-  - The PNGs: favicon 16, 32, 192 and 512; `apple-touch-icon.png` at 180;
+  - The PNGs: favicon 16, 32, 192, and 512; `apple-touch-icon.png` at 180;
     `og-image.png` at 1200×630. The preview card shows the monogram, the
-    name, "Full-Stack Developer · AI engineering, built in public" and the
+    name, "Full-Stack Developer · AI engineering, built in public", and the
     domain.
   - `site.webmanifest`: name "Jared Aiden Wolf", short name "JAW", and the
     new description.
   - **No photo:** the guide's "favicon and photo" item doesn't fit this
     theme, which has no photo slot. `configuration.md` lists only the icons
     and `og-image.png`.
-- **Check:** `npm run build` gave 0 errors, 0 warnings and 0 hints, with 33
+- **Check:** `npm run build` gave 0 errors, 0 warnings, and 0 hints, with 33
   pages built (34 before, minus `/speaking/`).
   - Built nav: Home, Projects, Writing, Journey, Uses, Contact.
   - The sitemap has no `/speaking/` or `/decisions/` entries.
@@ -378,7 +378,7 @@ isn't live, so `/journey` needs no redirect.
   journey" link now goes to `/about#journey`. The hero's "About Me" button
   went to `/about` already.
 - **Check, matching the guide's 2026-12-13 test:** `npm run build` gave
-  0 errors, 0 warnings and 0 hints, with 33 pages built.
+  0 errors, 0 warnings, and 0 hints, with 33 pages built.
   - `/about/` renders with title "About | Jared Aiden Wolf", canonical
     `https://jaredaidenwolf.com/about/` and the new description.
   - It shows as the active nav item.
@@ -389,7 +389,7 @@ isn't live, so `/journey` needs no redirect.
 - **For Step 7:**
   - The 9 sample Journey entries have long MDX bodies full of `##`
     headings, which make `/about` very long.
-  - Write real entries as a title, a one-line `description` and `skills`,
+  - Write real entries as a title, a one-line `description`, and `skills`,
     usually with no body, so the timeline stays a quick scan under the
     prose.
 
@@ -412,7 +412,7 @@ iterate in).
 - **Empty collections need a `.gitkeep`:** without the folder, the glob
   loader warns "base directory does not exist", and git doesn't track empty
   folders, so Cloudflare would hit that too. Added to `decisions`,
-  `speaking`, `testimonials` and `writing`. Two informational messages
+  `speaking`, `testimonials`, and `writing`. Two informational messages
   remain:
   - The loader prints "No files found matching" for the three collections
     with no entries.
@@ -440,7 +440,7 @@ iterate in).
     builds still exclude drafts (checked: the Sanderson draft isn't in
     `dist/`).
 - **Journey (`src/content/journey/`):** 6 short entries, each with a title,
-  a one-line `description` and `skills`, and no body except Hack Reactor.
+  a one-line `description`, and `skills`, with no body except Hack Reactor.
   - Hack Reactor's full curriculum list, from Jared, is in its body, which
     the timeline shows as an expandable section. Its `skills` keep 7
     highlights.
@@ -475,7 +475,7 @@ iterate in).
 - **Epic Collection Guide case study:** Phase 0 is live (Jared), so
   `projects/epic-collection-guide.mdx` was added with `status: ongoing`,
   `featured: true` and `order: 1`.
-  - Written from the vault's ECG wiki page, the Phase 0 build notes and the
+  - Written from the vault's ECG wiki page, the Phase 0 build notes, and the
     Track B overview.
   - The metrics are from the build notes: 595 volumes in 96 series, 719
     creators with 2,657 credits, covers for 576 volumes.
@@ -493,10 +493,10 @@ iterate in).
 - **Home page:** the hero's right column shows the case study, so the
   full-width hero proposed for an empty column wasn't needed and wasn't
   built.
-- **Check:** `npm run build` gave 0 errors, 0 warnings and 0 hints, with
+- **Check:** `npm run build` gave 0 errors, 0 warnings, and 0 hints, with
   9 pages built.
   - The sitemap lists `/`, `/about/`, `/contact/`, `/projects/`,
-    `/projects/epic-collection-guide/`, `/uses/` and `/writing/`.
+    `/projects/epic-collection-guide/`, `/uses/`, and `/writing/`.
     `/decisions/` builds but stays filtered out.
   - `/about` shows 6 entries, newest first, with correct months.
   - `/writing/` shows "0 articles" and its empty-state message.
@@ -608,10 +608,10 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   and what I learned from it, plus the occasional tangent. The finished
   results live on the Projects page; this is how they got made." The old
   intro called every post a project write-up. The first posts (kickoff,
-  the Epic Collection Guide launch and the Sanderson essay) aren't, and
+  the Epic Collection Guide launch, and the Sanderson essay) aren't, and
   the old wording overlapped the Projects page's arc. "Plus the occasional
   tangent" makes room for posts like the Sanderson essay.
-- **Writing page title, description and count (Jared):**
+- **Writing page title, description, and count (Jared):**
   - The title is now "Writing - Building in Public" (it was "Project
     Write-ups").
   - The description is now "Notes from building six AI engineering
@@ -636,3 +636,11 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     `uses.astro` is unchanged: it skips empty categories, so restoring
     `stack.mdx` brings the section back. The title and description no
     longer mention a stack.
+- **Oxford comma, everywhere, always (Jared):** every list of three or
+  more uses the serial comma. A pass over the site's content added it in
+  11 places: the case study (four), Uses (two), About (two),
+  `pages.config.ts` (two, in the Journey copy), and the brand-image
+  script's console message. Lists with no "and" or "or" (such as "Concordance,
+  Summation, Ringtail…") need no change. Not touched: the post drafts
+  from other threads, and the planning doc (read-only).
+  The earlier entries in this log got the same fix (24 lists).
