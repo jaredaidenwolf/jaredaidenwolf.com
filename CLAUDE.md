@@ -719,6 +719,9 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     vault's curriculum notes 03 and 06.
     No divider line above "The rest of it" (Jared); its heading and top
     margin separate it from the timeline.
+    "The rest of it" uses the full content width (752px at desktop), like
+    the intro, not `.prose`'s 655px measure (Jared). Its left edge already
+    matches the title and intro.
     Litigation support drops "sounds like filing paperwork". WTC says
     "performance at scale". Swiftkick says "using custom skills". The DPM
     title adds WordPress. Hack Reactor's description calls it "a software
