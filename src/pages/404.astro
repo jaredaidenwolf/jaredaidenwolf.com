@@ -13,7 +13,8 @@
  * - CTA button to return home, then the site's nav links
  *
  * jaredaidenwolf.com changes (pre-launch content pass): new heading and
- * description, and the nav links below the button.
+ * description, the nav links below the button, the tab title, and the
+ * same touch icon, manifest, and theme-color tags as BaseLayout.
  * 
  * Route: /404 (automatically served for non-existent pages)
  * 
@@ -22,7 +23,8 @@
 
 import { siteConfig } from '../config';
 
-const pageTitle = '404 - Page Not Found';
+// Same "Page | Name" format as SEO.astro uses on every other page.
+const pageTitle = `Page Not Found | ${siteConfig.author.name}`;
 ---
 
 <!DOCTYPE html>
@@ -37,6 +39,9 @@ const pageTitle = '404 - Page Not Found';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0D1526" />
     
     <!-- Inline critical styles -->
     <style>

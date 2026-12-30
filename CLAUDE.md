@@ -799,3 +799,10 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   doesn't load `global.css`, so its description sets the same rule.
   Headings are unchanged. Chrome and Safari support it. Browsers without
   support wrap as before, so nothing breaks.
+- **404 tab title and head tags (Jared):** the tab title is now "Page Not
+  Found | Jared Aiden Wolf" (it was "404 - Page Not Found"), the same
+  "Page | Name" format as every other page, built from
+  `siteConfig.author.name`. The page already used the site's favicons, but
+  it lacked three tags that `BaseLayout.astro` has: the Apple touch icon,
+  the web manifest, and the navy `theme-color`. All three were added.
+  The warning-triangle icon above the heading stays (Jared).
