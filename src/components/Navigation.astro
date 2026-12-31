@@ -6,9 +6,13 @@
  * navigation on desktop and horizontal scrolling on mobile. The theme toggle is fixed
  * at the right edge with a gradient fade effect.
  * 
- * Navigation items are configured in src/config.ts and automatically include a "Home"
- * link at the beginning. Active page highlighting is handled both server-side and
- * client-side for View Transitions support.
+ * Navigation items are configured in src/config.ts. Active page highlighting is
+ * handled both server-side and client-side for View Transitions support.
+ *
+ * jaredaidenwolf.com change: the site owner's name sits on the left as the home
+ * link, replacing the theme's "Home" item, and the links move to the right. On
+ * phones, the name and theme toggle share the first row and the links scroll on
+ * a second row.
  * 
  * @component
  * 
@@ -22,16 +26,9 @@ import ThemeToggle from './ThemeToggle.astro';
 
 const currentPath = Astro.url.pathname;
 
-/**
- * Navigation items with Home prepended
- * 
- * Combines a hardcoded Home link with navigation items from site config
- * to ensure Home is always first in the navigation.
- */
-const navItems = [
-  { label: 'Home', href: '/' },
-  ...siteConfig.nav,
-];
+// The name on the left is the home link, so the list has no "Home" item.
+const navItems = siteConfig.nav;
+const isHome = currentPath === '/';
 
 /**
  * Determines if a navigation item should be marked as active
@@ -52,6 +49,9 @@ const isActive = (href: string) => {
 ---
 
 <nav class="site-nav" aria-label="Main navigation">
+  <a href="/" class="site-name" aria-current={isHome ? 'page' : undefined}>
+    {siteConfig.author.name}
+  </a>
   <div class="nav-scroll">
     <ul class="nav-list">
       {navItems.map((item) => (
@@ -94,6 +94,15 @@ const isActive = (href: string) => {
         link.removeAttribute('aria-current');
       }
     });
+
+    // The header persists across View Transitions, so keep the name's
+    // home-page state in sync too.
+    const siteName = document.querySelector('.site-name');
+    if (currentPath === '/') {
+      siteName?.setAttribute('aria-current', 'page');
+    } else {
+      siteName?.removeAttribute('aria-current');
+    }
   }
 
   // Run on initial load and after each navigation
@@ -106,8 +115,28 @@ const isActive = (href: string) => {
     align-items: center;
     border-bottom: 1px solid var(--color-border);
     background: var(--color-bg);
-    padding: var(--space-md) 0;
+    /* Line the header's contents up with the home page's 1100px
+       container; the bar and its border still span the window. */
+    padding: var(--space-md) max(0px, calc((100% - 1100px) / 2));
     margin-bottom: var(--space-md);
+  }
+
+  .site-name {
+    flex-shrink: 0;
+    padding-left: 1.5rem;
+    color: var(--color-text);
+    /* All caps like the nav links, but a step larger, bolder, and in the
+       primary text color, so it reads as the name, not another link. */
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-name:hover {
+    color: var(--color-text);
   }
 
   .nav-scroll {
@@ -126,7 +155,7 @@ const isActive = (href: string) => {
   .nav-list {
     display: flex;
     flex-wrap: nowrap;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 2rem;
     list-style: none;
     margin: 0;
@@ -180,6 +209,27 @@ const isActive = (href: string) => {
   }
 
   @media (max-width: 768px) {
+    /* Two rows: name and theme toggle, then the scrolling links. */
+    .site-nav {
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
+    }
+
+    .site-name {
+      order: 1;
+      padding-left: 1rem;
+    }
+
+    .nav-end {
+      order: 2;
+      margin-left: auto;
+    }
+
+    .nav-scroll {
+      order: 3;
+      flex-basis: 100%;
+    }
+
     .nav-list {
       justify-content: flex-start;
       gap: 1.5rem;
@@ -194,9 +244,9 @@ const isActive = (href: string) => {
       padding: 0 0.5rem;
     }
 
+    /* The toggle no longer sits beside the scrolling links on phones. */
     .nav-end::before {
-      left: -16px;
-      width: 16px;
+      display: none;
     }
   }
 </style>

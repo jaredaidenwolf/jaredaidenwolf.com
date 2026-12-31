@@ -843,3 +843,25 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   1.25rem (1.5rem to 1rem on mobile), and the gap between an item's name
   and its description from 0.5rem to 0.25rem, so each name sits with its
   own description.
+- **Name in the header (Jared chose option A of four mockups):** the
+  site had no name in the nav, only the small line above the home
+  headline. `src/components/Navigation.astro` now puts "Jared Aiden
+  Wolf" (from `siteConfig.author.name`) on the left as the home link, and
+  the links move to the right. The name replaces the theme's "Home" item,
+  the usual convention.
+  - The name is in all caps like the nav links (Jared), but larger
+    (0.9375rem against 0.8125rem), bold, with wider letter spacing
+    (0.08em), and in the primary text color, so it doesn't read as one
+    more link.
+  - The header's contents line up with the home page's 1100px container;
+    the bar and its border still span the window.
+  - Phones: the name and theme toggle share the first row, and the links
+    scroll on a second row.
+  - The header persists across View Transitions, so the nav script also
+    keeps the name's `aria-current` in sync.
+  - Rejected: a monogram before the name, the name with the role beside
+    it, and a centered masthead above the nav.
+  - **Home page:** the small "Jared Aiden Wolf · Full-Stack Developer"
+    line above the headline is gone (Jared), along with its `.hero-meta`
+    style. The header now says whose site it is, which replaces the
+    reason given for that line earlier in this log.
