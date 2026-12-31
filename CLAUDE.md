@@ -409,6 +409,9 @@ iterate in).
     this checkout during the step. It came from a separate thread ("Sanderson
     magic as API design"), not this one, so it was left untouched. As a
     draft, it's left out of production builds.
+  - **Moved, 2026-12-31:** the draft now lives in its own worktree, on
+    branch `post/sanderson-magic-api-design`, like the other two posts.
+    It's no longer in the main checkout.
 - **Empty collections need a `.gitkeep`:** without the folder, the glob
   loader warns "base directory does not exist", and git doesn't track empty
   folders, so Cloudflare would hit that too. Added to `decisions`,
@@ -826,7 +829,9 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   `list-style-position: outside` on `.footnotes ol`: the numbers hang in
   the list's left padding, each note starts on its number's line, and
   wrapped lines align with the text. Checked on the Sanderson draft's 9
-  footnotes in the dev server. A "loose" Markdown list (blank lines
+  footnotes in the dev server, while the draft was still in the main
+  checkout. Its branch, `post/sanderson-magic-api-design`, starts from
+  this commit (`59ff862`), so it has the fix. A "loose" Markdown list (blank lines
   between items) also wraps its items in `<p>` and would show the same
   problem; no post has one yet.
   Footnotes are also a step smaller: 1rem, against the post body's
