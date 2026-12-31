@@ -834,3 +834,7 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   The gap between notes is tighter too: each note's `<p>` brought the
   post's 1.5rem paragraph margin, which is now 0, so notes sit 0.25rem
   apart, like the site's other lists.
+- **Tighter Uses items (Jared):** the gap between items went from 2rem to
+  1.25rem (1.5rem to 1rem on mobile), and the gap between an item's name
+  and its description from 0.5rem to 0.25rem, so each name sits with its
+  own description.
