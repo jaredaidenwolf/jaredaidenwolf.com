@@ -1,0 +1,69 @@
+---
+title: "Six AI Projects in 34 Weeks: What I'm Building and How I'll Measure It"
+description: "I'm building six AI projects in 34 weeks, each ending in an evaluation that reports quality and cost per task, and writing every one up here, numbers included."
+publishDate: 2027-01-01
+tags:
+  - "ai-engineering"
+  - "building-in-public"
+  - "curriculum"
+draft: true
+---
+
+In the late 1980s, I built a dBase III database to track what my 150,000-plus baseball cards were worth. When I sold the collection, that data got me a significantly better price, and the money got me a new camera and a darkroom built in my basement. Identify the system, build the tool, and use it to do the next thing: I've been making that move ever since.
+
+The next thing is AI engineering, and I'm doing it in public. Over the next 34 weeks, I'll build six AI projects, each harder than the last, and write up each one here when it's done. The results go in too, including the ones that don't flatter me.
+
+## The curriculum
+
+I put this curriculum together myself, starting from a list of project ideas and reordering them so that each one teaches something the next one needs. Every project covers a distinct pattern in how AI systems are actually built:
+
+1. **Second Brain:** a retrieval (RAG) pipeline over my own notes, which I can query from my editor over the Model Context Protocol.
+2. **Pair Designer:** a multi-turn system design assistant. This one is mostly about prompt engineering and managing a long conversation.
+3. **Bug Fixer:** a pipeline for the small issues nobody gets to. It reads a GitHub issue, tests a fix in a Docker sandbox, and opens a pull request, and it has to stand up to bug reports written to trick it.
+4. **Product Validator:** a multi-agent research pipeline that classifies what it finds.
+5. **Travel Planner:** a LangGraph state machine that works against real flight, weather, and places APIs.
+6. **The Capstone:** an autonomous engineering agent that takes any task (a bug, a feature, or a refactor), plans its approach, and revises it when its own changes fail. I'm building it twice, once with LangGraph and once on Anthropic's Claude Agent SDK, and measuring the two against each other.
+
+After a two-week Foundations block of coursework, Project 1 is now underway.
+
+I'm building all of this with Claude Code, the same way I work at my day job. It handles the boilerplate; I make the architecture decisions and write the prompts. If I can't explain a piece of code, I don't commit it.
+
+## Every project ends with an evaluation
+
+This is the part I care about most. Every project ends with an evaluation phase, and the method is the same each time: build a small test set by hand *before* looking at what the model produces, check everything code can check before reaching for an LLM to grade the rest, and commit dated results to the repo. That way, a change to a prompt or a model shows up as a change in the numbers.
+
+The metric changes as the projects grow. Second Brain measures whether retrieval finds the right notes and whether the answers stay faithful to them. Bug Fixer measures how many seeded bugs it fixes, checked against tests it never sees. The Capstone measures how often the agent succeeds, and whether reflecting on its own failures beats simply trying again.
+
+## Two rules that run through all six
+
+**Every evaluation reports quality *and* dollars per task.** A cost ledger starts in Project 1: one line per model call, with tokens, latency, and cost. From then on, every result reports what each question, run, or bug fix cost alongside how good it was. A system that's slightly more accurate and costs ten times as much isn't automatically better, and I want every design decision to show its price.
+
+**Safety enters at Bug Fixer and stays.** Bug Fixer is the first project that reads untrusted input (anyone can write a GitHub issue) and runs code. So it gets prompt-injection defences that don't depend on the model behaving, a hardened sandbox, tokens with only the permissions they need, spend limits, and hostile test cases in the evaluation. All of that carries forward into the Capstone, so it's never a phase bolted on at the end.
+
+## Why build in public
+
+Partly accountability. Thirty-four weeks is long, and a published schedule is harder to quietly let slide.
+
+Mostly, though, it's because the write-ups *are* the portfolio. A repo full of AI demos answers "what did you build?" and leaves out the harder question: "how do you know it works?" I spent 25 years in litigation support, where an error in a court production had real consequences, and "it seemed to work when I tried it" was never an answer. I'd like to bring that same standard here: a number, the experiment behind it, and an honest account of what broke.
+
+## The applied track: Epic Collection Guide
+
+Alongside the curriculum, I'm building a real product: [epiccollection.guide](https://epiccollection.guide), a catalog and personal tracker for Marvel's Epic Collection trade paperbacks, with DC Finest to follow. It went live on December 25. It's something I wanted as a collector, and it's where each new pattern gets applied to a domain I actually care about.
+
+The rule there is strict: no AI feature goes into the site until the curriculum project that teaches it is done. Natural-language search comes first, then an "Ask the Guide" chatbot for reading-order questions. Later on, I'll audit how much of the catalog's upkeep is worth automating at all. I wrote up how it was built in [From a Comic Spreadsheet to a Catalog Site](/writing/epic-collection-guide-is-live/).
+
+## What you'll get
+
+- **A write-up the week after each project ends:** what I built, the one decision that mattered and the alternative I didn't take, the evaluation results with cost per task, and the most instructive failure. Each project's repo goes public at the same time, with the results at the top of the README.
+- **Mid-build posts** on the two longest projects, Bug Fixer and the Capstone.
+- **Epic Collection posts** as each AI feature goes live on the site.
+
+That comes to about a post every two to three weeks through August 2027, ending with a wrap-up post that looks back at all six.
+
+## Where this is heading
+
+The kind of AI engineering I'm aiming at is forward deployed: working alongside the people who'll use a system, watching how their process really runs, and building the thing that fixes it. In that work, being able to say what a tool does, how well it does it, and what it costs isn't a nice-to-have.
+
+The first write-up, Second Brain, lands in late January.
+
+{/* TODO(Jared): add a follow line once the RSS feed exists (setup guide Step 11), e.g. "Follow along via RSS or on LinkedIn." */}
