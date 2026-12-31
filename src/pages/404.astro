@@ -56,12 +56,13 @@ const pageTitle = `Page Not Found | ${siteConfig.author.name}`;
       }
 
       [data-theme="light"] {
-        --color-bg: #ffffff;
-        --color-text: #171717;
-        --color-text-secondary: #525252;
-        --color-text-muted: #737373;
-        --color-accent: #2563eb;
-        --color-accent-hover: #1d4ed8;
+        /* Cool-tinted light palette; keep in sync with global.css */
+        --color-bg: #F4F7FC;
+        --color-text: #0D1526;
+        --color-text-secondary: #46536B;
+        --color-text-muted: #5F6B84;
+        --color-accent: #2D5491;
+        --color-accent-hover: #1F3A68;
       }
 
       * {
@@ -190,6 +191,9 @@ const pageTitle = `Page Not Found | ${siteConfig.author.name}`;
         const stored = localStorage.getItem('theme');
         const theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', theme);
+        // Tint the phone browser's toolbar to match the theme.
+        document.querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', theme === 'light' ? '#F4F7FC' : '#0D1526');
       })();
     </script>
   </head>

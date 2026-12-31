@@ -74,6 +74,11 @@ import '../styles/utilities.css';
         const stored = localStorage.getItem('theme');
         const theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', theme);
+        // Tint the phone browser's toolbar to match the theme. The tag
+        // ships with the dark color; keep these values in sync with
+        // global.css and ThemeToggle.astro.
+        document.querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', theme === 'light' ? '#F4F7FC' : '#0D1526');
       })();
     </script>
     
@@ -82,6 +87,8 @@ import '../styles/utilities.css';
       document.addEventListener('astro:before-swap', (e) => {
         const theme = document.documentElement.getAttribute('data-theme');
         e.newDocument.documentElement.setAttribute('data-theme', theme);
+        e.newDocument.querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', theme === 'light' ? '#F4F7FC' : '#0D1526');
       });
     </script>
     

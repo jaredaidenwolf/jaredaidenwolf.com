@@ -865,3 +865,60 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     line above the headline is gone (Jared), along with its `.hero-meta`
     style. The header now says whose site it is, which replaces the
     reason given for that line earlier in this log.
+- **Light mode: tinted palette and contrast fixes (Jared).** This replaces
+  the earlier "light mode is unchanged" decision: Jared found the neutral
+  grays too plain.
+  - `src/styles/global.css` (`[data-theme="light"]`): navy text
+    (`#0D1526`, the dark mode background), blue-gray secondary and muted
+    text (`#46536B`, `#5F6B84`), and faint blue-gray surfaces (background
+    `#F8FAFD`, cards `#EEF2F8`, elevated `#F3F6FB`, borders `#D9E1EC` /
+    `#E6ECF4`). Shadows are tinted navy. The 404 page's own light
+    variables match.
+  - **Accent (Jared):** the theme's stock link blue (`#2563eb`) became
+    `#2D5491`, a mid navy blue in the dark palette's family (hover
+    `#1F3A68`). Links, list arrows, and milestone badges use it. It's
+    7.2:1 on the background and stays visibly different from the navy
+    text (2.4:1 between them).
+  - Contrast on the light background: text 17:1, secondary 7.4:1, muted
+    5.1:1 (the old muted gray was 2.5:1, below the 4.5:1 minimum), and
+    accent 7.2:1.
+  - **Status colors are now tokens** with a darker light-mode shade:
+    `--color-learning` and `--color-transition` (Journey badges and dots),
+    `--color-positive` and `--color-positive-bg` (project "ongoing"
+    status, decision pros), and `--color-negative` (decision cons). Dark
+    mode keeps the theme's bright values. Light mode uses `#047857`,
+    `#b45309`, `#166534`, and `#b91c1c`, all 4.8:1 or better; the bright
+    ones were 2.2–2.5:1 on white.
+  - **`theme-color` follows the theme:** the tag still ships navy, and
+    the theme scripts in `BaseLayout.astro`, `ThemeToggle.astro`, and
+    `404.astro` set it to `#F8FAFD` in light mode, including across View
+    Transitions and on toggle, so phone browser bars match the page. The
+    manifest keeps navy.
+  - Checked in the dev server in light mode: background, badge colors,
+    and the `theme-color` value.
+  - **Tint strengthened slightly (Jared):** background `#F8FAFD` →
+    `#F4F7FC`, cards `#EEF2F8` → `#E8EEF7`, elevated `#F3F6FB` →
+    `#EEF2F9`, borders `#D9E1EC` / `#E6ECF4` → `#D3DCEA` / `#E1E8F2`. The
+    light `theme-color` follows the new background. Contrast on the
+    background is now text 17:1, secondary 7.2:1, muted 5.0:1, and
+    accent 7.0:1; every text color stays above 4.5:1 on the cards, too.
+  - **Navy blue buttons (Jared):** the primary buttons were filled with
+    the text color, and the navy text (`#0D1526`) still read as black at
+    button size. New `--color-button` and `--color-button-text` tokens:
+    light mode fills buttons with `#1F3A68` (the accent's hover shade,
+    with button text at 10:1); dark mode keeps the theme's light button
+    on navy. Used by the home page's `.btn-primary` and the case study's
+    `.live-site-btn`.
+    The outlined secondary buttons ("About Me", "View My Work") get the
+    same navy blue border on hover in light mode
+    (`--color-button-outline-hover`); dark mode keeps the theme's gray.
+- **Underlined links in content (Jared):** the case study's text links
+  (such as the epiccollection.guide link in the overview, and any links in
+  the MDX body) had no underline, so they were hard to spot.
+  `src/pages/projects/[slug].astro` now underlines links in its sections
+  and body, in the style `.prose` links already used (1px line, 2px
+  offset, thicker on hover). Post links were already underlined; they now
+  use the same thickness and offset. `.prose` areas (timeline "Read more"
+  bodies, About's closing section, decision records) already underlined.
+  Navigation, buttons, cards, and "Read my journey"-style links are
+  unchanged.

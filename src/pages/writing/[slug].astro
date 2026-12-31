@@ -326,10 +326,14 @@ function formatDate(date: Date): string {
     .article-content :global(a) {
       color: var(--color-accent);
       text-decoration: underline;
+      /* Same underline as .prose links (jaredaidenwolf.com change) */
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
     }
 
     .article-content :global(a:hover) {
       color: var(--color-accent-hover);
+      text-decoration-thickness: 2px;
     }
 
     .article-content :global(img) {
