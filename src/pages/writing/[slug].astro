@@ -269,6 +269,26 @@ function formatDate(date: Date): string {
       line-height: 1.7;
     }
 
+    /* Footnotes: each note is a <p> inside its <li>. global.css puts list
+       numbers inside the item, so the block <p> started on the line below
+       its number. Hanging the numbers outside, in the list's left padding,
+       keeps each note on its number's line, and wrapped lines align with
+       the text (jaredaidenwolf.com change). */
+    .article-content :global(.footnotes ol) {
+      list-style-position: outside;
+    }
+
+    /* Footnotes a step smaller than the 1.125rem body text. */
+    .article-content :global(.footnotes) {
+      font-size: 1rem;
+    }
+
+    /* Each note is a <p>, which brought the 1.5rem paragraph gap with it.
+       Drop it, so notes sit 0.25rem apart like the site's other lists. */
+    .article-content :global(.footnotes li > p) {
+      margin-bottom: 0;
+    }
+
     .article-content :global(blockquote) {
       margin: 2rem 0;
       padding: 1rem 1.5rem;

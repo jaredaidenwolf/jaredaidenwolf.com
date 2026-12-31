@@ -819,3 +819,18 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     records: the gap between items went from 0.5rem to 0.25rem.
   - Not touched: `ArticleLayout.astro` and `CaseStudyLayout.astro`, theme
     layouts nothing uses.
+- **Footnotes on one line with their numbers (Jared):** Markdown wraps
+  each footnote in a `<p>` inside its `<li>`, and `global.css` sets
+  `list-style-position: inside` on every list, so the block `<p>` started
+  on the line below its number. `src/pages/writing/[slug].astro` now sets
+  `list-style-position: outside` on `.footnotes ol`: the numbers hang in
+  the list's left padding, each note starts on its number's line, and
+  wrapped lines align with the text. Checked on the Sanderson draft's 9
+  footnotes in the dev server. A "loose" Markdown list (blank lines
+  between items) also wraps its items in `<p>` and would show the same
+  problem; no post has one yet.
+  Footnotes are also a step smaller: 1rem, against the post body's
+  1.125rem (18px to 16px).
+  The gap between notes is tighter too: each note's `<p>` brought the
+  post's 1.5rem paragraph margin, which is now 0, so notes sit 0.25rem
+  apart, like the site's other lists.
