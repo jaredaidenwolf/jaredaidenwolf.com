@@ -932,3 +932,18 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   thing is AI engineering", which leaned on the old line, so it now opens
   "Now I'm bringing that to AI engineering, and doing it in public." The
   darkroom stays in the post.
+- **README rewritten (Jared):** `README.md` was the Case theme's own
+  README. It now describes the site: what's on it, the stack (and why
+  Astro is pinned at 5.16.7), running it locally, where things live,
+  writing a post, a summary of the changes from Case, and credits. The
+  theme's MIT license stays in `LICENSE`; the README says the site's
+  content is © Jared Aiden Wolf, all rights reserved. The theme's `docs/`
+  folder stays, for reference. "All rights reserved" for the content is
+  Jared's call.
+- **Theme leftovers cleaned up (Jared):** deleted `screenshots/` (the
+  theme's demo images, which only the old README used). `package.json`
+  now describes the site: description, keywords, author (name and URL,
+  no email), repository (`jaredaidenwolf/jaredaidenwolf.com`), and
+  homepage. The version went from the theme's 1.1.0 to 1.0.0 for launch,
+  matched in `package-lock.json`'s two root entries. Added
+  `"private": true`, so npm refuses to publish the site as a package.

@@ -1,21 +1,21 @@
 {
   "name": "jaredaidenwolf.com",
   "type": "module",
-  "version": "1.1.0",
-  "description": "A case-study-first portfolio theme for Astro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jared Aiden Wolf's personal site and blog, built with Astro on the Case theme",
   "keywords": [
     "astro",
-    "theme",
     "portfolio",
-    "case-study",
-    "professional"
+    "blog",
+    "ai-engineering"
   ],
-  "author": "Erland <hello@erland.me>",
+  "author": "Jared Aiden Wolf (https://jaredaidenwolf.com)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/erlandv/case.git"
+    "url": "https://github.com/jaredaidenwolf/jaredaidenwolf.com.git"
   },
-  "homepage": "https://case.erland.me",
+  "homepage": "https://jaredaidenwolf.com",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
