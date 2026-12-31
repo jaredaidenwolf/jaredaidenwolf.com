@@ -922,3 +922,13 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   bodies, About's closing section, decision records) already underlined.
   Navigation, buttons, cards, and "Read my journey"-style links are
   unchanged.
+- **Kickoff post opening matches About (Jared):** the post
+  (`src/content/writing/six-ai-projects-in-34-weeks.mdx`, merged in PRs
+  #1 and #2, still a draft) ended its first paragraph with "Identify the
+  system, build the tool, and use it to do the next thing: I've been
+  making that move ever since." It now ends with the About timeline's
+  line, "It's still how I work: understand the problem, build the tool,
+  and measure whether it paid off." The second paragraph opened "The next
+  thing is AI engineering", which leaned on the old line, so it now opens
+  "Now I'm bringing that to AI engineering, and doing it in public." The
+  darkroom stays in the post.
