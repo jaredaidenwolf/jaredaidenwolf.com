@@ -806,3 +806,7 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   it lacked three tags that `BaseLayout.astro` has: the Apple touch icon,
   the web manifest, and the navy `theme-color`. All three were added.
   The warning-triangle icon above the heading stays (Jared).
+- **Home "Problems I Enjoy Solving" bullets (Jared):** the muted dashes
+  are now accent-colored arrows (→) with a 1.5rem hanging indent, the
+  same marker as the case study's lists, so a wrapped item lines up under
+  its text. The list keeps its own size and line spacing.

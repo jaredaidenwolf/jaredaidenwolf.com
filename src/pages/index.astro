@@ -394,10 +394,18 @@ const caseSnapshots = featuredProjects.slice(0, 3);
       margin: 0;
     }
 
+    /* Accent arrows with a hanging indent, matching the case study's
+       lists (jaredaidenwolf.com change; was a muted dash). */
+    .thinking-list li {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
     .thinking-list li::before {
-      content: '–';
-      margin-right: 0.75rem;
-      color: var(--color-text-muted);
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
     }
 
     .cta {
