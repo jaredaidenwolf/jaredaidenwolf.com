@@ -339,7 +339,8 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
     }
 
     .decision-body.prose :global(li) {
-      margin-bottom: 0.5rem;
+      /* Tighter list spacing (jaredaidenwolf.com change; was 0.5rem). */
+      margin-bottom: 0.25rem;
     }
 
     .decision-body.prose :global(strong) {

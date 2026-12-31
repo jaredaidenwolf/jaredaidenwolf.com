@@ -810,3 +810,12 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   are now accent-colored arrows (→) with a 1.5rem hanging indent, the
   same marker as the case study's lists, so a wrapped item lines up under
   its text. The list keeps its own size and line spacing.
+- **Tighter list spacing, site-wide (Jared):** the theme's lists were too
+  spaced out.
+  - Case study lists (Key Constraints, Tech Stack, Learnings): each item's
+    vertical padding went from 0.5rem to 0.125rem, so items sit about
+    0.25rem apart, close to the home page's problems list.
+  - Markdown lists in posts, timeline "Read more" bodies, and decision
+    records: the gap between items went from 0.5rem to 0.25rem.
+  - Not touched: `ArticleLayout.astro` and `CaseStudyLayout.astro`, theme
+    layouts nothing uses.

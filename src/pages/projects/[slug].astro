@@ -409,7 +409,9 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     .learnings-list li {
       font-size: 1.0625rem;
       line-height: 1.7;
-      padding: 0.5rem 0;
+      /* Tighter than the theme's 0.5rem, to match the home page's list
+         rhythm (jaredaidenwolf.com change). */
+      padding: 0.125rem 0;
       padding-left: 1.5rem;
       position: relative;
       color: var(--color-text-secondary);
