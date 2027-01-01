@@ -1099,9 +1099,9 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
 
 ### Step 9: Deploy to Cloudflare Workers — 2027-01-01 (launch day)
 
-Local half done: `wrangler.jsonc`, Wrangler pinned, and the dry run passes.
-Connecting the repo in the dashboard is Jared's, after `wrangler.jsonc` is
-pushed.
+Done. `wrangler.jsonc` and the Wrangler pin went in `0a3ebae`. The repo is
+connected through Workers Builds, and the site is live on `workers.dev`.
+The custom domain and analytics wait for Step 10.
 
 - **Docs checked 2027-01-01:** Cloudflare's Astro on Workers guide, static
   site generation, Builds configuration, and the build image. They agree
@@ -1159,6 +1159,44 @@ pushed.
   in `BaseLayout.astro`, gated on `import.meta.env.PROD` and
   `location.hostname === 'jaredaidenwolf.com'`, with automatic setup turned
   off, because the docs say not to run both.
+- **Dashboard flow, 2027-01-01 (differs from the guide's steps):**
+  - Workers & Pages → Create application now opens "Make something new",
+    with **Connect GitHub** as its own button. Pages is behind "Need to use
+    the legacy Pages workflow?".
+  - GitHub asked Jared to authorize the "Cloudflare Workers and Pages" app.
+    Jared did that step himself.
+  - The setup form filled in the project name `jaredaidenwolf-com` and all
+    three commands from the repo. It has no production-branch field (it
+    defaulted to `main`). It has room for only one variable, without saying
+    whether it's a build or a runtime variable, so it was left empty. The
+    first build ran with no variables, on `workers.dev` only.
+  - Deploying made Cloudflare create an API token, "jaredaidenwolf-com build
+    token" (Jared approved). Two "Manually deployed" versions from the
+    dashboard appear before the first Git build. The setup flow made them.
+  - **Runtime variables can't be added at all:** Settings says "Variables
+    cannot be added to a Worker that only has static assets". So the
+    guide's build-versus-runtime trap can't happen on this Worker.
+  - **Build variables:** the ten `.env` values (everything but the empty
+    socials and the unused `SITE_AUTHOR_LOCATION`) were added under
+    Settings → Builds → **Production** → Variables and secrets, without the
+    `.env` quotes. The **Previews Base** tab has its own set. Its
+    **Import** button copied all ten from Production, so preview builds
+    don't show the theme's placeholders. Cloudflare now calls the section
+    "Builds", not "Build".
+- **Build image picked `.tool-versions`:** the build log says "Found a
+  .tool-versions file in repository root" and installed Node **24.24.0**,
+  the same version as local, not the image's default 24.22.1. The docs only
+  mention `.node-version` and `.nvmrc`. Keep both files in sync. The build
+  ran npm 10.9.2 (local is 11.21.3). The lockfile installed cleanly with
+  `npm clean-install`.
+- **Live check:** the Worker is at
+  `https://jaredaidenwolf-com.jaredaidenwolf-com.workers.dev` (the account's
+  subdomain is also `jaredaidenwolf-com`). After the rebuild, every page,
+  the sitemaps, and `robots.txt` are byte-identical to a local
+  `npm run build`, so the variables arrived whole and without quotes. An
+  unknown path returns 404 with `dist/404.html`. `/about` redirects (307)
+  to `/about/`, and `/404.html` redirects to `/404`, both from the default
+  `auto-trailing-slash`.
 - **Domain:** registered at Namecheap, so Step 10 takes the guide's
   "Registered elsewhere" path: add the zone to Cloudflare, then switch
   Namecheap's nameservers. Email runs through Gmail, so the
