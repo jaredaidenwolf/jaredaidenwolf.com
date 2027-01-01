@@ -955,3 +955,22 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   that mattered (and the alternative I didn't take)". Not checked: the
   theme's `docs/` (not part of the site) and the Sanderson draft (in its
   own worktree).
+- **Kickoff post published, 2027-01-01 (launch day, Jared):**
+  `six-ai-projects-in-34-weeks.mdx` is now `draft: false`. The build has
+  10 pages (9 before); the post is at `/writing/six-ai-projects-in-34-weeks/`,
+  in the sitemap, and on `/writing/`, which now says "1 article" instead of
+  its empty state. The "Follow Along" button now leads somewhere.
+- **Featured post on the home page (Jared):** posts have a new optional
+  `featured` field (`src/content.config.ts`, default `false`), the same
+  flag case studies use. The home hero's right column shows the newest
+  featured post as one more card under the case studies, in the same
+  style, labeled "Writing · January 2027" with the post's `description`
+  as its summary. Only one post shows, so the column stays "the project
+  plus the latest news"; move the flag to change which. Drafts show only
+  in `npm run dev`, as on the writing pages, and the month is formatted
+  in UTC like the theme's other dates. The kickoff post is featured.
+- **Home case study label (Jared):** the card label reads "Case Study ·
+  Role" (it was the theme's "Case · Role"); CSS uppercases it. Left as is:
+  the column can reach 3 cards (2 featured case studies plus 1 post), but
+  which items show is manual, via `featured`, so keeping one of each keeps
+  it at 2.

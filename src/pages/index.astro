@@ -59,6 +59,20 @@ const featuredProjects = allProjects
  * providing immediate evidence of impact and outcomes.
  */
 const caseSnapshots = featuredProjects.slice(0, 3);
+
+/**
+ * Featured post for the hero (jaredaidenwolf.com addition)
+ *
+ * The newest post marked `featured: true` shows as one more card under the
+ * case studies. Drafts show only in `npm run dev`, as on the writing pages.
+ */
+const allPosts = await getCollection('writing');
+const featuredPost = allPosts
+  .filter(post => post.data.featured && (import.meta.env.DEV || post.data.draft === false))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())[0];
+
+const formatMonth = (date: Date) =>
+  new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
 ---
 
 <BaseLayout>
@@ -98,11 +112,18 @@ const caseSnapshots = featuredProjects.slice(0, 3);
           <div class="case-snapshots">
             {caseSnapshots.map((project) => (
               <a href={`/projects/${project.id}`} class="case-snapshot">
-                <span class="case-label">Case · {project.data.role}</span>
+                <span class="case-label">Case Study · {project.data.role}</span>
                 <span class="case-title">{project.data.title}</span>
                 <span class="case-outcome">{project.data.outcomeSummary}</span>
               </a>
             ))}
+            {featuredPost && (
+              <a href={`/writing/${featuredPost.id}`} class="case-snapshot">
+                <span class="case-label">Writing · {formatMonth(featuredPost.data.publishDate)}</span>
+                <span class="case-title">{featuredPost.data.title}</span>
+                <span class="case-outcome">{featuredPost.data.description}</span>
+              </a>
+            )}
           </div>
         </div>
       </div>

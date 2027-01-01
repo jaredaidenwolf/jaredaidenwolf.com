@@ -229,6 +229,10 @@ const writingCollection = defineCollection({
     
     /** Whether the article is a draft (hidden from production) */
     draft: z.boolean().default(false),
+
+    /** Show on the home page under the featured case studies (jaredaidenwolf.com
+        addition). Only the newest featured post is shown. */
+    featured: z.boolean().default(false),
   }),
 });
 
