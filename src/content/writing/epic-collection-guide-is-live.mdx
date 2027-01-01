@@ -1,0 +1,76 @@
+---
+title: "Epic Collection Guide Is Live: 595 Volumes, No AI Features Yet"
+description: "The first version of epiccollection.guide is live: a catalog of 595 Marvel Epic Collection volumes in 96 series, built from Wikipedia with FastAPI and PostgreSQL. It has no AI features yet, on purpose."
+publishDate: 2026-12-25
+tags:
+  - "epic-collection-guide"
+  - "python"
+  - "postgresql"
+  - "data-engineering"
+draft: true
+---
+
+> **TL;DR:** The first version of [epiccollection.guide](https://epiccollection.guide) is live: a catalog of 595 Marvel Epic Collection volumes in 96 series, built from Wikipedia with FastAPI and PostgreSQL. It has no AI features yet, on purpose.
+
+## What I built and why
+
+Marvel's Epic Collections reprint decades of comics in big, numbered trade paperbacks, across three lines: the original Epic Collection, Modern Era, and Ultimate. New volumes are announced months ahead, older ones go out of print, and reprints come back with new covers, so it's hard to keep track of what exists, what's coming, and what you already own.
+
+I tracked mine in a spreadsheet: a wall of text with the columns you'd guess. It was okay, but I'm very visual, and I missed seeing the covers and being able to scroll through them. Upkeep was easy enough, but *boring*. I started making a tab for each series, pulled from the main sheet, but that got to be a lot after a while (and was also boring). I missed having descriptions, too. I could have written a script to pull them from Comic Vine or Google Books, but I never put in the effort, because I hated working in a flat spreadsheet. My brain thinks in databases, not flat files. I built my first catalog in dBase III as a teenager, for my baseball cards.
+
+The only public guide I could find was a static page last updated in August 2024. So I built the thing I wanted: a site where every volume has a page with its cover, the issues it collects, its creators, and its printings, and where you can sort and filter the whole catalog and mark each book as owned, read, or wanted. The descriptions I missed aren't there yet. Each volume page says "Coming soon" for now.
+
+It went live on Christmas Day with 595 volumes in 96 series, 688 editions, 719 creators, 2,657 credits, and covers for 576 volumes. It's Marvel only for now, with DC Finest on the later list. The AI features come later, too. More on that at the end.
+
+![The Epic Collection Guide grid filtered to Daredevil: 20 volumes shown as cover cards, each with its volume number, title, and Owned, Read, and Want buttons.](../../assets/writing/epic-collection-guide-is-live/grid-daredevil.png)
+
+*The grid, filtered to Daredevil's 20 Epic Collection volumes.*
+
+![The volume page for Daredevil Epic Collection Vol. 1, The Man Without Fear: the cover, the status buttons, and a table of line, volume, years covered, issues collected, writers, artists, pages, and spine lettering, followed by its two printings.](../../assets/writing/epic-collection-guide-is-live/volume-daredevil-1.png)
+
+*A volume page: Daredevil Vol. 1, with both of its printings.*
+## A deliberately boring stack
+
+The site is FastAPI with pages rendered on the server by Jinja2, styled with the Tailwind v4 standalone CLI, with Alpine.js for the small amount of state in the browser. Data lives in PostgreSQL 18, through SQLAlchemy 2 and Alembic. Python 3.14 is managed with uv, and the whole thing ships as one Docker image to Railway.
+
+The point of that list is what's missing: there's no Node, no npm, and no separate frontend. One service to deploy, plus a database. Owned/read/want lives in your browser's `localStorage`, so there are no accounts to build or secure yet.
+
+The build was done with Claude Code, which worked through the setup guide from my curriculum, last checked on December 13. By December 24 the guide was already out of date: Railway's Postgres had moved to version 18, with pgvector included. My rule for Claude was to follow the current docs, not the guide, and log every difference in the repo's `CLAUDE.md`. That log is how I can tell you most of what follows.
+
+## The decision that mattered: refuse bad input
+
+The data comes from Wikipedia's list of Epic Collection volumes: one page, 102 tables, about 670 cells that span multiple rows. I don't control that page, and the dangerous failure isn't a crash. It's a run that succeeds on bad input. If someone renames a heading, the scraper sees a smaller page, and every later step deletes the volumes, covers, and creators that seem to have disappeared.
+
+So every step of the pipeline (scrape, clean, fetch covers, seed the database) refuses input it can't trust instead of guessing:
+
+- **A scrape that lost rows isn't written.** Every line has to return rows, and none may drop more than 10% since the last scrape unless I pass `--allow-fewer` to say the page really shrank.
+- **Rows with a missing cell are blocked until a person looks.** Iron Man (Modern Era) #7 and Venom (Modern Era) #3 are each missing a cell in Wikipedia's own HTML, so the release month "Jul 2027" lands under "Pages". The scraper flags those rows, and the cleaner won't continue until a hand fix acknowledges that exact problem.
+- **Hand fixes record what they're fixing.** Each one stores the value it expects to find as well as the correction. If Wikipedia later changes the source value, the cleaner stops instead of quietly overwriting a correction someone made on Wikipedia.
+- **Only a definite answer means "no cover".** A 404 or the publisher's known placeholder image counts. A timeout, a server error, or a cut-off image is a failure that changes nothing, so one bad night can't wipe out covers.
+- **The seed runs in one transaction.** A failure writes nothing, and running it twice leaves the same counts.
+
+Twenty-five years in litigation support taught me this. When documents are going to the court, you can't fix a mistake in the next release. You catch it before anything goes out. A pipeline that stops and asks is better than one that's confidently wrong.
+
+## Creators are harder than volumes
+
+Volumes have ISBNs. Creators have whatever someone typed into a Wikipedia table. The same person shows up as "George Pérez" and "George Perez", "Walter Simonson" and "Walt Simonson", or "John Romita Jr." and "John Romita Jr".
+
+Creator slugs fold accents, so Pérez and Perez share one. Each creator gets one display name by a fixed rule: an accented spelling wins, because accents get dropped in typing far more often than added, and otherwise the most common spelling wins. And a 30-entry alias table merges real variants, each pair checked first. The setup guide expected 758 creators from a smaller catalog. This one has 719, across more volumes.
+
+Three names stayed unmerged, including a "John Romita" with no Sr. or Jr., because nothing settled who they were. A duplicate creator page is a small flaw. A wrong merge credits one person's work to someone else.
+
+## What broke going live
+
+Deploying turned up problems the guide didn't cover:
+
+- **The app never got the stop signal.** The container's shell stayed as process 1 and ignored `docker stop`, so the app was killed after 10 seconds instead of finishing its requests. One word, `exec`, fixed it.
+- **Redirects pointed at `http://`.** Behind Railway's HTTPS proxy, uvicorn didn't trust the forwarded protocol until I set `FORWARDED_ALLOW_IPS`.
+- **Seeding production was slow.** I seeded through an SSH tunnel so the database never needed a public address. It took 7 minutes 45 seconds, against 2 seconds locally, because the script makes thousands of small queries over the network.
+
+Once it was up, I checked that the 13 grid pages list all 595 volumes exactly once, and that every volume page and all 576 covers load.
+
+## What's next
+
+The AI comes in the order the curriculum teaches it. After the embeddings coursework comes semantic search, so you can type "Bronze Age cosmic storylines" instead of picking from dropdowns. After the RAG project comes "Ask the Guide", a chatbot that answers questions about the books from the catalog: what order to read a series in, every volume a character appears in, or what to read after the one you just finished. Getting it that far will take time and iteration. Each feature arrives once I can measure it, and each gets its own post with the numbers.
+
+Until then, it's a plain catalog. If you collect Epic Collections, [have a look](https://epiccollection.guide). The [case study](/projects/epic-collection-guide) has the longer technical version, and the code is on [GitHub](https://github.com/jaredaidenwolf/epic-collection-guide), including the [`CLAUDE.md`](https://github.com/jaredaidenwolf/epic-collection-guide/blob/main/CLAUDE.md) that logs every difference from the setup guide.
