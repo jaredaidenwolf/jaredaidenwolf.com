@@ -1332,3 +1332,57 @@ nameserver switch, not the guide's "minutes, up to 48 hours" worst case.
     tags, which point at `jaredaidenwolf.com`, so search engines should
     prefer the real domain. Turning it off (Worker → Domains) would also
     turn off the preview URLs, which live on `workers.dev`. Left on.
+
+### Step 11: RSS feed — 2027-01-01 (launch day)
+
+Done locally. The live check waits for Jared's commit and push.
+
+- **Docs and npm checked 2027-01-01:** `@astrojs/rss` 4.0.20 is still the
+  latest (published 2026-12-01), the version the guide tested with Astro
+  5.16.7. It declares no Astro peer dependency. Astro's RSS recipe matches
+  the guide's code, except that its discovery tag uses an absolute `href`
+  (`new URL('rss.xml', Astro.site)`).
+- **Install (Jared approved):** `npm install --save-exact @astrojs/rss@4.0.20`,
+  pinned exactly like Wrangler. It added 10 packages and changed no existing
+  versions. It brings its own zod 4.6.7, nested under it, so Astro's zod
+  3.25.76 is untouched. npm 11 repeated the Step 9 "allowScripts" warning.
+  Nothing was approved.
+- **`src/pages/rss.xml.js`:** the guide's code, with these changes:
+  - **Drafts:** it keeps only `data.draft === false`, with no
+    `import.meta.env.DEV` exception, so drafts stay out of the feed even in
+    `npm run dev`. Checked with a temporary draft on a separate dev server
+    (port 4399): `/writing/` listed it, and the feed didn't. The draft was
+    deleted and the server stopped afterwards.
+  - **Title:** `siteConfig.author.name` ("Jared Aiden Wolf"), not the
+    guide's hard-coded "Jared Wolf" (Step 2's name decision).
+  - **Description:** the Writing page's description from `pages.config.ts`.
+    The guide's "Write-ups from six AI engineering projects…" is the old
+    Writing copy, replaced in the pre-launch content pass.
+  - **Additions:** post `tags` become `<category>` elements, and the channel
+    gets `<language>` from `SITE_LANGUAGE`.
+- **Dates:** `publishDate` is UTC midnight, and `@astrojs/rss` writes it
+  with `toUTCString()`, so the feed shows the intended day whatever the
+  build machine's time zone: `Fri, 25 Dec 2026 00:00:00 GMT` and
+  `Fri, 01 Jan 2027 00:00:00 GMT` in a local (New York) build.
+- **Autodiscovery (`BaseLayout.astro`):** the guide's tag, with the title
+  "Jared Aiden Wolf" from `siteConfig.author.name` and the docs' absolute
+  `href` (`https://jaredaidenwolf.com/rss.xml`), like the canonical tags.
+  Its comment is `{/* */}`, so it doesn't ship. The standalone 404 page
+  doesn't use `BaseLayout`, so it has no tag, which is fine.
+- **Footer RSS link (Jared, not in the guide):** a feed icon alone, with no
+  "RSS" text (Jared), after LinkedIn, in the same muted style and hover as
+  the social links. The icon is an inline SVG (13px, `currentColor`,
+  `aria-hidden`), and the link carries `aria-label` and `title` "RSS feed",
+  so screen readers announce it and a hover shows what it is. It opens in the same tab, because it's an
+  internal link. The separators are now rendered after each social link, so
+  RSS always follows a dot, and the footer no longer hides the row when no
+  socials are set.
+- **README:** the feed is mentioned under Writing, Stack, "Where things
+  live", "Writing a post", and the changes list. The README's one
+  semicolon ("Speaking and testimonials removed; …") became a comma and
+  "and".
+- **Check:** `npm run build` gave 0 errors, 0 warnings, and 0 hints, with
+  `dist/rss.xml` added. `xmllint` parses it. It has 2 items, newest first,
+  and both links have matching pages in `dist/`. The feed isn't in the
+  sitemap, which is expected (the sitemap lists pages only). The dev server
+  serves it as `application/xml`.

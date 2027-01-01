@@ -43,18 +43,24 @@ const socialLinks = Object.entries(siteConfig.social)
   <div class="footer-container">
     <span class="copyright">© {currentYear} {siteConfig.author.name}</span>
     
-    {socialLinks.length > 0 && (
-      <div class="footer-social">
-        {socialLinks.map((link, index) => (
-          <>
-            <a href={link.url} target="_blank" rel="noopener noreferrer">
-              {link.platform}
-            </a>
-            {index < socialLinks.length - 1 && <span class="separator">·</span>}
-          </>
-        ))}
-      </div>
-    )}
+    <div class="footer-social">
+      {socialLinks.map((link) => (
+        <>
+          <a href={link.url} target="_blank" rel="noopener noreferrer">
+            {link.platform}
+          </a>
+          <span class="separator">·</span>
+        </>
+      ))}
+      {/* RSS feed (jaredaidenwolf.com addition, Step 11). Internal, so it opens in the same tab. */}
+      <a href="/rss.xml" class="rss-link" type="application/rss+xml" aria-label="RSS feed" title="RSS feed">
+        <svg class="rss-icon" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false">
+          <circle cx="5" cy="19" r="2.5" fill="currentColor" />
+          <path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          <path d="M3 3.5a17.5 17.5 0 0 1 17.5 17.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </a>
+    </div>
   </div>
 </footer>
 
@@ -94,6 +100,15 @@ const socialLinks = Object.entries(siteConfig.social)
 
   .footer-social a:hover {
     color: var(--color-text);
+  }
+
+  .rss-link {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .rss-icon {
+    flex-shrink: 0;
   }
 
   .separator {

@@ -13,7 +13,8 @@ in 34 weeks, in public. This site is where the case studies and write-ups live.
   built, and how I know it worked. For the AI projects, that proof is a
   hand-built test set, a score, and the cost per task.
 - **Writing:** a running log of building in public, plus the occasional
-  tangent.
+  tangent. New posts are also in the RSS feed at
+  [`/rss.xml`](https://jaredaidenwolf.com/rss.xml), linked in the footer.
 - **Uses:** the tools and environment I build with right now.
 - **About:** a timeline of how I got here, from a dBase III baseball card
   database to AI engineering.
@@ -22,7 +23,7 @@ in 34 weeks, in public. This site is where the case studies and write-ups live.
 ## Stack
 
 - [Astro](https://astro.build) 5.16.7, static output, with MDX and the
-  sitemap integration
+  sitemap integration, plus `@astrojs/rss` for the feed
 - The [Case](https://github.com/erlandv/case) theme by Erland, heavily
   customized (see below)
 - Node 24, pinned in `.tool-versions` (asdf) and `.node-version` (the
@@ -78,6 +79,7 @@ npx wrangler deploy --dry-run
 | `src/content/` | Content collections: `projects`, `writing`, `journey`, `uses`, and `decisions` (hidden until the first entry) |
 | `src/data/about.md` | The closing section of the About page |
 | `src/config.ts` | Navigation and social links |
+| `src/pages/rss.xml.js` | The RSS feed: published posts only, newest first |
 | `src/pages.config.ts` | Each page's title, description, and intro |
 | `src/styles/global.css` | Color tokens for the navy dark mode and tinted light mode |
 | `src/plugins/rehype-external-links.mjs` | Opens external links in Markdown and MDX in a new tab |
@@ -87,7 +89,9 @@ npx wrangler deploy --dry-run
 
 Add an `.mdx` file to `src/content/writing/` with `draft: true` in its front
 matter. Drafts show in `npm run dev`, marked "Draft ·", and production
-builds leave them out. Set `draft: false` to publish. Add `featured: true`
+builds leave them out. The RSS feed never includes drafts, not even in
+`npm run dev`. Set `draft: false` to publish, and the post joins the feed on
+the next deploy. Add `featured: true`
 to show the post on the home page, under the featured case study. Only the
 newest featured post appears there.
 
@@ -102,11 +106,13 @@ changes it in a few ways, among others:
   checked against the 4.5:1 contrast minimum
 - About and Journey merged into one timeline page, with an optional
   year-only date for early entries
-- Speaking and testimonials removed; decision records hidden until the first
-  one is published
+- Speaking and testimonials removed, and decision records hidden until the
+  first one is published
 - Fixes for an empty Writing page that 404'd, dates that shifted with the
   build machine's time zone, and drafts that couldn't be previewed locally
 - A featured post card on the home page, set with `featured: true` on a post
+- An RSS feed, with an autodiscovery tag on every page and a link in the
+  footer
 - Live-site and code buttons on case studies, from the optional `url` and
   `repo` fields
 - Footnotes, list spacing, link underlines, and external links that open in
