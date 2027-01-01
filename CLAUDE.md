@@ -1026,3 +1026,10 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   the `CLAUDE.md` that logs every difference from the setup guide." Both
   links return 200. The rest of the case study was checked against the
   launch post, and nothing else needed to change.
+- **About timeline, Epic Collection Guide entry (Jared):** "It launched
+  with no AI; each AI feature goes in…" is now "It launched with no AI
+  features, and each one goes in…", matching the launch post's "no AI
+  features" (Claude Code did the build) and dropping the semicolon. The
+  chatbot is named "Ask the Guide", as in the case study and the post.
+  The "Read more" links add the launch post between the case study and
+  the site.
