@@ -100,6 +100,10 @@ const projectsCollection = defineCollection({
     /** Live site or demo URL: a button in the case study header, and the
         hostname is linked where it appears in the overview (jaredaidenwolf.com addition) */
     url: z.string().url().optional(),
+
+    /** Source code URL: an outlined button beside the live-site button
+        (jaredaidenwolf.com addition) */
+    repo: z.string().url().optional(),
     
     /** Project status */
     status: z.enum(['completed', 'ongoing', 'archived']).default('completed'),

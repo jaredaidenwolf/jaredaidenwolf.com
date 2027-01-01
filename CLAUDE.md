@@ -990,8 +990,17 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     already says it isn't finished.
   - **Launch post** (branch `post/epic-collection-guide-launch`): the
     branch was fast-forwarded from `7ef86f6` (Step 6) to `aeba75e`, and
-    `publishDate` is now 2026-12-25, the day the site launched. The post
-    is still an uncommitted draft in that worktree.
+    `publishDate` is now 2026-12-25, the day the site launched.
+    **Published 2027-01-01:** the post was finished in its own thread,
+    set to `draft: false`, and merged in PR #3 (merge commit `bcccee4`),
+    with two screenshots in `src/assets/writing/epic-collection-guide-is-live/`.
+    The branch is deleted, locally and on GitHub. Its title is "Epic
+    Collection Guide Is Live: 595 Volumes, No AI Features Yet"; the title,
+    description, and TL;DR say "no AI features yet", not "no AI yet",
+    because the post says Claude Code did the build, so "no AI" alone
+    could read as a contradiction. It runs about 1,300 words with
+    captions, over the planning doc's 800–1,200 for Epic Collection posts.
+    Jared's style rules for posts: Oxford commas, and no semicolons.
 - **About, "The rest of it" (Jared):** "European dragons specifically"
   is now "Western dragons specifically".
 - **About, "The rest of it" (Jared):** the Doctor Who sentence is gone.
@@ -1007,3 +1016,13 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   Catalog Site"). The kickoff post's link to it now uses the new title;
   that was the only other place the old one appeared. The slug is
   unchanged.
+- **Case study links to the code (Jared):** Jared made
+  `jaredaidenwolf/epic-collection-guide` public. Projects have a new
+  optional `repo` field (`src/content.config.ts`), shown as an outlined
+  "View the code ↗" button beside "Visit the live site ↗", in the home
+  page's secondary-button style, so the live site stays the main action.
+  The case study's body now ends with the launch post's closing line,
+  linking the repo and its `CLAUDE.md`: "The code is on GitHub, including
+  the `CLAUDE.md` that logs every difference from the setup guide." Both
+  links return 200. The rest of the case study was checked against the
+  launch post, and nothing else needed to change.

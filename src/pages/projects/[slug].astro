@@ -92,6 +92,7 @@ const {
   relatedDecisions,
   status,
   url,
+  repo,
 } = project.data;
 
 // Live site link (jaredaidenwolf.com addition): link the hostname wherever
@@ -177,8 +178,15 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
         <span class="meta-item">{readingTime}</span>
       </div>
       <p class="outcome-summary">{outcomeSummary}</p>
-      {url && (
-        <a class="live-site-btn" href={url} target="_blank" rel="noopener noreferrer">Visit the live site ↗</a>
+      {(url || repo) && (
+        <div class="header-links">
+          {url && (
+            <a class="live-site-btn" href={url} target="_blank" rel="noopener noreferrer">Visit the live site ↗</a>
+          )}
+          {repo && (
+            <a class="repo-btn" href={repo} target="_blank" rel="noopener noreferrer">View the code ↗</a>
+          )}
+        </div>
       )}
     </header>
 
@@ -362,10 +370,17 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
       color: var(--color-text-secondary);
     }
 
-    /* Matches the home page's .btn-primary (jaredaidenwolf.com addition) */
+    /* Live-site and repo buttons (jaredaidenwolf.com addition) */
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Matches the home page's .btn-primary */
     .live-site-btn {
       display: inline-block;
-      margin-top: 1.5rem;
       padding: 0.75rem 1.5rem;
       background: var(--color-button);
       color: var(--color-button-text);
@@ -378,6 +393,24 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
 
     .live-site-btn:hover {
       opacity: 0.85;
+    }
+
+    /* Matches the home page's .btn-secondary */
+    .repo-btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      color: var(--color-text);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      transition: border-color 0.2s ease;
+    }
+
+    .repo-btn:hover {
+      border-color: var(--color-button-outline-hover);
     }
 
     .case-study-section {
