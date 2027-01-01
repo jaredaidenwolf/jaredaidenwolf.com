@@ -994,3 +994,11 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     is still an uncommitted draft in that worktree.
 - **About, "The rest of it" (Jared):** "European dragons specifically"
   is now "Western dragons specifically".
+- **About, "The rest of it" (Jared):** the Doctor Who sentence is gone.
+  In its place, just before the dragons sentence: "Every new hobby starts
+  as "I'll just try it" and ends with a shelf, a spreadsheet, and
+  opinions." It sums up the hobbies before it, and "opinions" leads into
+  the dragons line's "hill I will die on".
+  Then (Jared): "a shelf (or four)", and the paragraph opens "I live in
+  Western Massachusetts with my wife and three cats." ("beautiful" was
+  considered and dropped as generic next to the specific details.)
