@@ -8,7 +8,7 @@ source: website-and-blog-planning.md, About Page, Draft v2
 
 ## The rest of it
 
-I live in Western Massachusetts. I read obsessively: Brandon Sanderson's magic systems are basically API design, and Robin Hobb will break your heart in the most technically accomplished way possible. I am a dedicated Doctor Who person (the good years and the rough ones). I play solo TTRPGs, which is either a very geeky thing or a very writer-brained thing, possibly both. I have a deep and abiding appreciation for European dragons specifically, which is a hill I will die on.
+I live in Western Massachusetts. I read obsessively: Brandon Sanderson's magic systems are basically API design, and Robin Hobb will break your heart in the most technically accomplished way possible. I am a dedicated Doctor Who person (the good years and the rough ones). I play solo TTRPGs, which is either a very geeky thing or a very writer-brained thing, possibly both. I have a deep and abiding appreciation for Western dragons specifically, which is a hill I will die on.
 
 If any of this sounds like someone you'd want to work with, or build something with, I'd like to hear from you.
 

@@ -974,3 +974,23 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   the column can reach 3 cards (2 featured case studies plus 1 post), but
   which items show is manual, via `featured`, so keeping one of each keeps
   it at 2.
+- **Epic Collection Guide wording (Jared):**
+  - **DC Finest, consistent everywhere:** the About timeline entry (cut in
+    the About restructure) now says "Marvel's Epic Collection trade
+    paperbacks, with DC Finest to follow", the kickoff post's phrase. The
+    case study overview ends "DC Finest will follow." (not "comes next":
+    AI features come first). Counts and the case study summary stay
+    Marvel only, because they describe what's live.
+  - **"First version", not "MVP":** "MVP" is startup jargon (the same
+    reason "forward deployed" came off the site) and undersells 595
+    volumes with covers and tracking. The timeline title is "Launched the
+    first version of the Epic Collection Guide"; the launch post's
+    description and TL;DR open "The first version of epiccollection.guide
+    is live". The case study's summary is unchanged; its "ongoing" badge
+    already says it isn't finished.
+  - **Launch post** (branch `post/epic-collection-guide-launch`): the
+    branch was fast-forwarded from `7ef86f6` (Step 6) to `aeba75e`, and
+    `publishDate` is now 2026-12-25, the day the site launched. The post
+    is still an uncommitted draft in that worktree.
+- **About, "The rest of it" (Jared):** "European dragons specifically"
+  is now "Western dragons specifically".
