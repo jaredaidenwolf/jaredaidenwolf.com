@@ -1002,3 +1002,8 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   Then (Jared): "a shelf (or four)", and the paragraph opens "I live in
   Western Massachusetts with my wife and three cats." ("beautiful" was
   considered and dropped as generic next to the specific details.)
+- **ECG launch post retitled (Jared):** "Epic Collection Guide Is Live:
+  595 Volumes, No AI Features Yet" (it was "From a Comic Spreadsheet to a
+  Catalog Site"). The kickoff post's link to it now uses the new title;
+  that was the only other place the old one appeared. The slug is
+  unchanged.
