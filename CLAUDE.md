@@ -1071,3 +1071,28 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
     ECG code has no export or import). The alternative is user accounts
     with tracking in PostgreSQL. The stack decision's reasoning is now
     just "No Node toolchain and one service to deploy."
+- **`npm audit`: launch as is (Jared, 2027-01-01).** Closes the Step 1
+  note. Still 34 advisories (2 critical, 26 high, 4 moderate, 2 low),
+  nearly all in build and dev tooling (Vite, Rollup, the language
+  server, parsers). The output is static, so none of it runs for
+  visitors; the critical Astro advisory is in `@astrojs/node`'s image
+  endpoint, which this site doesn't use. A dry run of `npm audit fix`
+  (no `--force`) changes 131 packages, including astro 5.16.7 → 5.18.2
+  and a language server that adds `@astrojs/astro2tsx`, the area that
+  broke `astro check` on Astro 7. **Next week:** test it on a throwaway
+  copy (`npm run build`, then compare `dist/`); adopt it if clean, and
+  update the 5.16.7 lock note. Five advisories need major upgrades
+  (astro 7, sharp 0.35, `@astrojs/mdx` 8, zod) and stay either way.
+- **Analytics: Cloudflare Web Analytics, set up in Step 9 (Jared,
+  2027-01-01).** Chosen over Google Analytics: no cookies or personal
+  data (so no consent banner for EU and UK visitors), not blocked as
+  often by the developer audience, no heavy third-party script, and no
+  new service. It covers page views, top pages, referrers, countries,
+  and page speed; it has no events or funnels. Neither the guide nor the
+  planning doc mentions analytics. **Don't count local or preview
+  visits (Jared):** if Cloudflare injects the script at its edge, local
+  servers never get it. If it needs a script tag, load it only in
+  production builds (`import.meta.env.PROD`, which skips `npm run dev`)
+  and only when `location.hostname` is `jaredaidenwolf.com` (which skips
+  `npm run preview` and `*.workers.dev`). Check the current Cloudflare
+  docs for which method applies to Workers static assets.
