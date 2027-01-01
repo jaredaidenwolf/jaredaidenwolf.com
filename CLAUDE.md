@@ -1303,13 +1303,31 @@ nameserver switch, not the guide's "minutes, up to 48 hours" worst case.
     out through the same home IPv6.
   - Visits counted before the rule (Jared's testing on launch day) stay in
     the totals.
+- **Email authentication (Jared, 2027-01-01):** the domain had no SPF,
+  DKIM, or DMARC. Google Workspace is the only sender. All three records
+  are in Cloudflare DNS and confirmed in public DNS.
+  - **SPF:** TXT on `@`, `v=spf1 include:_spf.google.com ~all`. `~all`
+    (soft fail) is Google's recommendation. Cloudflare's DMARC page flags it
+    as a warning and would prefer `-all`. Revisit once DMARC is enforcing.
+  - **DKIM:** a 2048-bit key generated in Google Admin (Apps → Google
+    Workspace → Gmail → Authenticate email), selector `google`, published
+    as TXT `google._domainkey`. After public DNS served it unchanged,
+    **Start authentication** was clicked, and the status reads
+    "Authenticating email with DKIM". Google Admin required Jared's passkey,
+    which he entered himself.
+  - **DMARC:** Cloudflare's Email → DMARC Management wrote
+    `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:…@dmarc-reports.cloudflare.net`,
+    which is monitoring only, with aggregate reports going to Cloudflare's
+    dashboard instead of a mailbox. The first report usually takes about
+    24 hours.
+  - **Test passed:** a message from `jared@jaredaidenwolf.com` to an
+    outside Workspace account showed SPF, DKIM (domain
+    `jaredaidenwolf.com`), and DMARC all PASS in "Show original".
+  - **Next (in 2–4 weeks):** if the reports show only Google and everything
+    passing, move DMARC to `p=quarantine`, then later `p=reject`.
+  - Gotcha: a password manager's icon in Cloudflare's DNS Name field broke
+    simulated typing. Setting the field values directly worked.
 - **Still to do (not part of the guide):**
-  - **Email authentication:** the domain publishes no SPF, DKIM, or DMARC.
-    Adding SPF (`v=spf1 include:_spf.google.com ~all`), DKIM from the
-    Google Admin console, and a DMARC record in `p=none` monitoring mode
-    would help mail from `jared@jaredaidenwolf.com` reach inboxes.
-    Cloudflare's Email → DMARC Management can collect the reports. Jared's
-    call.
   - **`workers.dev` still serves the site.** It carries the same canonical
     tags, which point at `jaredaidenwolf.com`, so search engines should
     prefer the real domain. Turning it off (Worker → Domains) would also
