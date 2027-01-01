@@ -1096,3 +1096,71 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   and only when `location.hostname` is `jaredaidenwolf.com` (which skips
   `npm run preview` and `*.workers.dev`). Check the current Cloudflare
   docs for which method applies to Workers static assets.
+
+### Step 9: Deploy to Cloudflare Workers — 2027-01-01 (launch day)
+
+Local half done: `wrangler.jsonc`, Wrangler pinned, and the dry run passes.
+Connecting the repo in the dashboard is Jared's, after `wrangler.jsonc` is
+pushed.
+
+- **Docs checked 2027-01-01:** Cloudflare's Astro on Workers guide, static
+  site generation, Builds configuration, and the build image. They agree
+  with the guide on every point that matters: no `main` for a static site,
+  `not_found_handling: "404-page"` for a custom 404, default commands
+  `npx wrangler deploy` and `npx wrangler preview`, build variables under
+  Settings → Build, and auto-configuration (which adds the adapter) only
+  when the repo has no Wrangler config. The build image still defaults to
+  Node 24.22.1 and reads `.node-version`.
+  - The Astro guide's build command is `npx astro build`. The project keeps
+    `npm run build`, so `astro check` can stop a broken deploy.
+  - `html_handling` defaults to `auto-trailing-slash`. Astro builds each page
+    as `about/index.html`, so pages serve at `/about/`, matching the
+    canonical URLs and the sitemap. No setting needed.
+  - The Builds docs now say outright that runtime variables never reach the
+    build, and that Builds tracks the Worker by tag, not name.
+- **`wrangler.jsonc`:** the guide's file, with `compatibility_date`
+  `2027-01-01` (the docs say to use the day the file is created) and
+  comments. **Worker name `jaredaidenwolf-com` (Jared):** names can't contain
+  dots.
+- **Wrangler pinned (Jared):** `npm install --save-dev wrangler` installed
+  4.177.0 (the guide tested 4.173.1). Workers Builds uses the version in
+  `package.json`, so a new Wrangler release can't change a deploy without a
+  commit.
+  - Astro (5.16.7), sharp (0.34.5), and TypeScript are unchanged. npm moved
+    three shared dependencies up a minor version so Wrangler's own sharp
+    (0.35.5, under miniflare) could share them: `semver` 7.7.3 → 7.8.6,
+    `@img/colour` 1.0.0 → 1.1.0, and `@emnapi/runtime` 1.7.1 → 1.11.3. The
+    build still gives 0 errors, 0 warnings, and 0 hints.
+  - **New with npm 11:** the install warns that 5 packages' install scripts
+    (esbuild, fsevents, sharp, workerd) aren't "covered by allowScripts".
+    The build and the dry run work as they are. Nothing was approved.
+    Revisit if `wrangler dev` is ever needed, since it runs `workerd`.
+- **Dry run:** `npx wrangler deploy --dry-run` read 40 files from `dist`,
+  said "No bindings found", and made no mention of adapters or generated
+  config. The guide saw 87 files from the untouched theme. The difference
+  is the deleted sample content.
+  - **New since the guide:** Wrangler 4.177.0 prints a banner recommending
+    `cf`, "Cloudflare's recommended default CLI". It isn't needed here:
+    Workers Builds still runs `npx wrangler deploy`. Not installed. Wrangler
+    also says it collects anonymous telemetry.
+- **`.gitignore`:** added `.wrangler/`, Wrangler's local state folder, as
+  Cloudflare's templates do. The dry run didn't create it, but `wrangler
+  dev` and some other commands do.
+- **README:** new "Deploying" section covering `wrangler.jsonc`, the build
+  and deploy commands, preview branches, build variables, and the dry run.
+- **Analytics plan (Jared to confirm):** use Web Analytics' automatic setup,
+  which Cloudflare's docs say is on by default for a proxied zone and
+  "will inject the JS snippet on all pages (sub-domains) under the zone".
+  It only runs at Cloudflare's edge for the zone, so `npm run dev`,
+  `npm run preview`, and `*.workers.dev` never get the beacon, with no code
+  change. The docs don't say outright that Worker responses on a custom
+  domain get it, so check the live HTML after Step 10 (it should load
+  `/cdn-cgi/rum` or `cloudflareinsights.com`). Fallback: the manual snippet
+  in `BaseLayout.astro`, gated on `import.meta.env.PROD` and
+  `location.hostname === 'jaredaidenwolf.com'`, with automatic setup turned
+  off, because the docs say not to run both.
+- **Domain:** registered at Namecheap, so Step 10 takes the guide's
+  "Registered elsewhere" path: add the zone to Cloudflare, then switch
+  Namecheap's nameservers. Email runs through Gmail, so the
+  imported DNS records must keep the MX, SPF, DKIM, and DMARC records, or
+  mail stops when the nameservers change.

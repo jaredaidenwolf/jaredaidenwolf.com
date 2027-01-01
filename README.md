@@ -47,6 +47,30 @@ Site settings (name, title, URL, email, and social links) live in `.env`,
 which is gitignored. A production build needs the same values set as build
 variables.
 
+## Deploying
+
+The site runs on Cloudflare Workers with static assets, deployed by Workers
+Builds from this repo:
+
+- `wrangler.jsonc` points Wrangler at `dist/` and serves `404.html` for
+  unknown paths. It has no `main` field, because there's no Worker code, and
+  it has to stay in the repo: without it, `wrangler deploy` auto-configures
+  the Cloudflare adapter.
+- Cloudflare runs `npm run build`, then `npx wrangler deploy`, using the
+  Wrangler version pinned in `package.json`.
+- Every push to `main` deploys to production. Pushes to other branches build
+  a preview, listed under the Worker's Previews.
+- The `.env` values are set as **build** variables (Settings → Build → Build
+  variables and secrets), not the Worker's runtime variables. The theme bakes
+  them into the HTML at build time.
+
+To check the config without deploying (no Cloudflare login needed):
+
+```bash
+npm run build
+npx wrangler deploy --dry-run
+```
+
 ## Where things live
 
 | Path | What it holds |

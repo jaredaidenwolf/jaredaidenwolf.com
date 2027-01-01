@@ -1,0 +1,12 @@
+{
+	// Workers with static assets. No "main" field: there's no Worker code,
+	// only the files Astro builds into dist/.
+	"name": "jaredaidenwolf-com",
+	// The date this file was created (Step 9, launch day).
+	"compatibility_date": "2027-01-01",
+	"assets": {
+		"directory": "./dist",
+		// Serve Astro's 404.html, with a 404 status, for unknown paths.
+		"not_found_handling": "404-page"
+	}
+}
