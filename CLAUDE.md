@@ -1148,7 +1148,7 @@ The custom domain and analytics wait for Step 10.
   dev` and some other commands do.
 - **README:** new "Deploying" section covering `wrangler.jsonc`, the build
   and deploy commands, preview branches, build variables, and the dry run.
-- **Analytics plan (Jared to confirm):** use Web Analytics' automatic setup,
+- **Analytics plan (done in Step 10, and it worked):** use Web Analytics' automatic setup,
   which Cloudflare's docs say is on by default for a proxied zone and
   "will inject the JS snippet on all pages (sub-domains) under the zone".
   It only runs at Cloudflare's edge for the zone, so `npm run dev`,
@@ -1202,3 +1202,95 @@ The custom domain and analytics wait for Step 10.
   Namecheap's nameservers. Email runs through Gmail, so the
   imported DNS records must keep the MX, SPF, DKIM, and DMARC records, or
   mail stops when the nameservers change.
+
+### Step 10: Connect the domain — 2027-01-01 (launch day)
+
+Done. The domain is registered at Namecheap, so this followed the guide's
+"Registered elsewhere" path. **The site went live at
+https://jaredaidenwolf.com on 2027-01-01**, a few minutes after the
+nameserver switch, not the guide's "minutes, up to 48 hours" worst case.
+
+- **DNS before the move** (read from Namecheap's Advanced DNS and public
+  DNS, 2027-01-01):
+  - `A @` and `A www` pointed to `66.175.212.27`, which now redirects to
+    an unrelated third-party site. It was probably an old host whose IP got
+    reassigned, so the domain had been sending visitors to a stranger's
+    page.
+  - `CNAME dpm → hosting.gitbook.com`. Dropped (Jared): no longer used.
+  - Five Google MX records from Namecheap's "Gmail" mail setting, which
+    doesn't list them as host records: `aspmx.l.google.com` (1),
+    `alt1`/`alt2.aspmx.l.google.com` (5), and `aspmx2`/`aspmx3.googlemail.com`
+    (10).
+  - **No TXT records at all:** no SPF, DKIM, or DMARC, and no Google
+    verification record. There was nothing to carry over, but it's a
+    deliverability gap (see "Still to do").
+  - No DS record at `.com`, so DNSSEC was off, and nothing needed turning
+    off before the switch.
+  - DNS lookups from the terminal (`dig`, DNS over HTTPS with `curl`) are
+    blocked by the sandbox here. The checks went through `dns.google`'s
+    JSON API in a browser tab.
+- **Cloudflare zone (the guide's "Add a site" is now Domains → Add domain →
+  "Connect an existing domain"):**
+  - Free plan. The setup page's bot defaults were kept: search engines, AI
+    training crawlers, and agents are all "Allow". "Bot Preference Sync"
+    (adds Cloudflare's bot settings to the top of the served `robots.txt`)
+    and "Share site and page insights" were left on. Nothing is blocked.
+  - The automatic import found the two `A` records and all five MX records,
+    with matching priorities. It missed the `dpm` CNAME, which Jared then
+    dropped anyway. Both stale `A` records were deleted before activation.
+  - Assigned nameservers: `jay.ns.cloudflare.com` and
+    `riya.ns.cloudflare.com`.
+- **Worker custom domain:** `jaredaidenwolf.com` added under the Worker's
+  Domains tab while the zone was still pending, so it serves as soon as the
+  zone goes active. Cloudflare created a proxied "Worker" DNS record for it.
+- **`www` redirects to the root domain, rather than being a second custom
+  domain:** one address per page, matching the canonical URLs and the
+  sitemap.
+  - DNS: `AAAA www 100::`, proxied. That's Cloudflare's documented
+    placeholder for a hostname that only redirects.
+  - Redirect Rule "Redirect www to root", from the "Redirect from WWW to
+    root" template: `https://www.jaredaidenwolf.com/*` →
+    `https://jaredaidenwolf.com/${1}`, 301, query string preserved. The
+    rule builder rejects a `*://` pattern, because it wants a protocol.
+  - **Always Use HTTPS turned on.** It was off on the new zone, and it
+    covers `http://` for both hostnames, including `http://www`. The Worker
+    doesn't redirect to HTTPS itself, so there's no loop.
+- **Nameservers switched at Namecheap:** Domain → Nameservers → Custom DNS,
+  with the two Cloudflare nameservers. Namecheap replied "Nameservers
+  UPDATED". From now on, Namecheap's "Gmail" mail setting no longer
+  applies. The MX records live in Cloudflare.
+- **Activation:** the `.com` registry listed the Cloudflare nameservers
+  within minutes, and Cloudflare marked the zone active about 5 minutes
+  after the switch. Gmail's MX records resolved through Cloudflare from
+  the start, so mail had no gap.
+- **Live check:** all 13 pages, both sitemaps, and `robots.txt` on
+  `https://jaredaidenwolf.com` are byte-identical to a local build. An
+  unknown path returns 404. `http://` → `https://` is a 301. `www` → root
+  is a 301 that keeps the path and query string (`http://www` takes two
+  hops). Responses come from `server: cloudflare` with `cache-control:
+  public, max-age=0, must-revalidate`, which doesn't block beacon
+  injection (only `no-transform` does).
+- **Web Analytics: automatic setup works on a Worker custom domain.** This
+  closes the Step 9 question. Observability → Web analytics → Add a site →
+  the zone's hostname showed "Deploy with automatic setup". No code
+  change: `BaseLayout.astro` has no snippet, and none is needed.
+  - Cloudflare adds the beacon (`static.cloudflareinsights.com/beacon.min.js`,
+    with an SRI hash and `"spa":2`, so the theme's View Transitions count
+    as page views) at its edge, only on the zone's hostname, and only for
+    browser-like requests. A plain `curl` gets the untouched HTML.
+  - Not injected on `*.workers.dev`, and it can't reach `npm run dev` or
+    `npm run preview`, so local and preview visits aren't counted, as
+    Jared wanted.
+  - The dashboard showed 12 page views and 3 visits within a minute of
+    setup, from Jared's own browser.
+- **Still to do (not part of the guide):**
+  - **Email authentication:** the domain publishes no SPF, DKIM, or DMARC.
+    Adding SPF (`v=spf1 include:_spf.google.com ~all`), DKIM from the
+    Google Admin console, and a DMARC record in `p=none` monitoring mode
+    would help mail from `jared@jaredaidenwolf.com` reach inboxes.
+    Cloudflare's Email → DMARC Management can collect the reports. Jared's
+    call.
+  - **`workers.dev` still serves the site.** It carries the same canonical
+    tags, which point at `jaredaidenwolf.com`, so search engines should
+    prefer the real domain. Turning it off (Worker → Domains) would also
+    turn off the preview URLs, which live on `workers.dev`. Left on.
