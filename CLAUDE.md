@@ -1335,7 +1335,8 @@ nameserver switch, not the guide's "minutes, up to 48 hours" worst case.
 
 ### Step 11: RSS feed — 2027-01-01 (launch day)
 
-Done locally. The live check waits for Jared's commit and push.
+Done. Committed in `35e7549` and live at https://jaredaidenwolf.com/rss.xml
+about 90 seconds after the push.
 
 - **Docs and npm checked 2027-01-01:** `@astrojs/rss` 4.0.20 is still the
   latest (published 2026-12-01), the version the guide tested with Astro
@@ -1386,3 +1387,21 @@ Done locally. The live check waits for Jared's commit and push.
   and both links have matching pages in `dist/`. The feed isn't in the
   sitemap, which is expected (the sitemap lists pages only). The dev server
   serves it as `application/xml`.
+- **Live check, 2027-01-01:**
+  - `https://jaredaidenwolf.com/rss.xml` returns 200 with `content-type:
+    application/xml` (what `@astrojs/rss` sets, and what Workers static
+    assets serve for `.xml`) and the same `cache-control` as the pages.
+  - The feed is byte-identical to the local build, both for a plain `curl`
+    and for a Safari User-Agent with a browser `Accept` header. **No Web
+    Analytics beacon:** Cloudflare injects it into HTML only, as expected.
+  - All three links in it (the channel and both posts) return 200.
+    `http://` and `www` both 301 to `https://jaredaidenwolf.com/rss.xml`.
+  - The live home page has the discovery tag and the footer icon.
+  - **Validation:** the W3C Feed Validator is offline. W3C suspended all
+    its validators after a security incident on 19 and 20 December 2026,
+    and expects to reopen them in early January. Instead, `xmllint` parses
+    the live feed, and a script checked it against the RSS 2.0 rules: the
+    channel has `title`, `link`, and `description`, items use only RSS 2.0
+    elements, `pubDate` parses as RFC 822 in GMT, and each `guid` is a
+    permalink equal to its `link`. **Re-run the W3C validator once it's
+    back** (validator.w3.org/feed).
