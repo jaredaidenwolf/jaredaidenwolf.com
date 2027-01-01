@@ -1283,6 +1283,26 @@ nameserver switch, not the guide's "minutes, up to 48 hours" worst case.
     Jared wanted.
   - The dashboard showed 12 page views and 3 visits within a minute of
     setup, from Jared's own browser.
+- **Jared's own visits aren't counted (Jared):** a Configuration Rule,
+  "Skip Web Analytics for my home network" (Rules → Configuration Rules),
+  matches `ip.src` against the home IPv4 address and the home IPv6 `/64`,
+  and sets **Disable Real User Monitoring (RUM)**. Cloudflare then leaves
+  the beacon out of those responses. Its docs say Configuration Rules
+  override Web Analytics rules.
+  - The addresses live only in the rule, not in this public repo. They came
+    from Cloudflare's `/cdn-cgi/trace` in Jared's browser.
+  - IPv6 uses the `/64` prefix, because macOS rotates its temporary IPv6
+    address about daily, while the ISP-assigned prefix stays fixed. Browsers
+    reach the site over IPv6 from home, so that's the entry that usually
+    matters.
+  - **Update the rule** if the ISP changes either address. Check
+    `https://jaredaidenwolf.com/cdn-cgi/trace` and compare. It doesn't
+    cover the phone on cellular or other networks.
+  - Checked from the home network: the page HTML has no beacon. It can't be
+    checked from another network here, because this machine's sandbox goes
+    out through the same home IPv6.
+  - Visits counted before the rule (Jared's testing on launch day) stay in
+    the totals.
 - **Still to do (not part of the guide):**
   - **Email authentication:** the domain publishes no SPF, DKIM, or DMARC.
     Adding SPF (`v=spf1 include:_spf.google.com ~all`), DKIM from the
