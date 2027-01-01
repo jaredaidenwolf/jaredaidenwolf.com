@@ -947,3 +947,11 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   homepage. The version went from the theme's 1.1.0 to 1.0.0 for launch,
   matched in `package-lock.json`'s two root entries. Added
   `"private": true`, so npm refuses to publish the site as a package.
+- **Oxford comma audit (Jared):** a scan of all site source, the built
+  HTML, the README, `.env`, and the kickoff draft found no missing serial
+  commas. One list in the kickoff post was correct but read ambiguously,
+  because its second item had its own "and": "the one decision that
+  mattered and the alternative I didn't take". It's now "the one decision
+  that mattered (and the alternative I didn't take)". Not checked: the
+  theme's `docs/` (not part of the site) and the Sanderson draft (in its
+  own worktree).
