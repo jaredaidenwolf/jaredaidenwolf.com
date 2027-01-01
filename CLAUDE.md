@@ -1046,3 +1046,28 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   credits' semicolon became two sentences. A deploy note waits for
   Step 9, when `wrangler.jsonc` exists. Jared made the repo public on
   2027-01-01.
+- **Case study review pass (Jared):** checked against the published
+  launch post; no factual errors or contradictions. Changes:
+  - "Phase 0" and "Phase 1" (internal terms) became "the first version"
+    and "the semantic search that comes next"; "no AI" became "no AI
+    features", as in the post.
+  - "Build guide" became "setup guide" throughout, and "already wrong in
+    several places" became "already out of date", both matching the post.
+  - Problem: "Collectors track these volumes in spreadsheets, if at all,
+    and the only public guide I could find…" (it said "the only
+    comparable guide is…", stated as fact).
+  - Constraints: "working evenings and weekends". The cover constraint's
+    semicolon became ", so".
+  - Impact: "that log will decide whether automating the upkeep is worth
+    building" (the old "it decides" was ambiguous).
+  - The front matter comment no longer says to update after the launch
+    post.
+  - Key decisions: the stack decision's reasoning said "so user
+    accounts can wait for a later phase", which was about data storage,
+    not page rendering. It's now its own decision, second of five: keep
+    personal tracking in localStorage, not user accounts. Its reasoning
+    uses the launch post's "no accounts to build or secure yet" and names
+    the trade-off (tracking stays in one browser and doesn't sync; the
+    ECG code has no export or import). The alternative is user accounts
+    with tracking in PostgreSQL. The stack decision's reasoning is now
+    just "No Node toolchain and one service to deploy."
