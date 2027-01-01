@@ -3,9 +3,9 @@
 [![Built with Astro](https://astro.badg.es/v2/built-with-astro/tiny.svg)](https://astro.build)
 
 The source for [jaredaidenwolf.com](https://jaredaidenwolf.com), my personal
-site and blog. I'm a full-stack developer with 25 years in litigation-support
-data systems, and I'm building six AI engineering projects in 34 weeks, in
-public. This site is where the case studies and write-ups live.
+site and blog. I'm a full-stack developer with over 20 years in
+litigation-support data systems, and I'm building six AI engineering projects
+in 34 weeks, in public. This site is where the case studies and write-ups live.
 
 ## What's on the site
 
@@ -63,7 +63,9 @@ variables.
 
 Add an `.mdx` file to `src/content/writing/` with `draft: true` in its front
 matter. Drafts show in `npm run dev`, marked "Draft ·", and production
-builds leave them out. Set `draft: false` to publish.
+builds leave them out. Set `draft: false` to publish. Add `featured: true`
+to show the post on the home page, under the featured case study. Only the
+newest featured post appears there.
 
 ## Changes from the Case theme
 
@@ -80,6 +82,9 @@ changes it in a few ways, among others:
   one is published
 - Fixes for an empty Writing page that 404'd, dates that shifted with the
   build machine's time zone, and drafts that couldn't be previewed locally
+- A featured post card on the home page, set with `featured: true` on a post
+- Live-site and code buttons on case studies, from the optional `url` and
+  `repo` fields
 - Footnotes, list spacing, link underlines, and external links that open in
   a new tab
 
@@ -89,5 +94,5 @@ documentation is still in `docs/`, for reference.
 ## Credits and license
 
 Built on [Case](https://github.com/erlandv/case) by Erland, which is
-MIT-licensed; its license is in `LICENSE`. The writing, case studies, and
+MIT-licensed. Its license is in `LICENSE`. The writing, case studies, and
 other content on the site are © Jared Aiden Wolf, all rights reserved.

@@ -49,7 +49,7 @@ So every step of the pipeline (scrape, clean, fetch covers, seed the database) r
 - **Only a definite answer means "no cover".** A 404 or the publisher's known placeholder image counts. A timeout, a server error, or a cut-off image is a failure that changes nothing, so one bad night can't wipe out covers.
 - **The seed runs in one transaction.** A failure writes nothing, and running it twice leaves the same counts.
 
-Twenty-five years in litigation support taught me this. When documents are going to the court, you can't fix a mistake in the next release. You catch it before anything goes out. A pipeline that stops and asks is better than one that's confidently wrong.
+Over 20 years in litigation support taught me this. When documents are going to the court, you can't fix a mistake in the next release. You catch it before anything goes out. A pipeline that stops and asks is better than one that's confidently wrong.
 
 ## Creators are harder than volumes
 

@@ -85,7 +85,7 @@ export const pagesConfig = {
    */
   about: {
     title: 'About',
-    description: 'Full-stack developer, 25 years in legal data systems, now putting AI to work and measuring whether it helps.',
+    description: 'Full-stack developer, over 20 years in legal data systems, now putting AI to work and measuring whether it helps.',
     intro: 'Litigation-support data wrangler turned Rails developer, now teaching AI agents how we do things and measuring whether they get it right. Here\'s how I got here.',
   },
 

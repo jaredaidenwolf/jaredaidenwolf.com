@@ -1033,3 +1033,16 @@ Not a guide step: Jared is reworking the content before Step 9 (deploy).
   chatbot is named "Ask the Guide", as in the case study and the post.
   The "Read more" links add the launch post between the case study and
   the site.
+- **"Over 20 years", not "25 years" (Jared):** the timeline puts
+  litigation support from October 1995 to January 2018, about 22 years,
+  so "25 years" overstated it. Changed in all five places: the home page
+  intro, the About description (`pages.config.ts`), the kickoff post, the
+  launch post ("Over 20 years in litigation support taught me this."),
+  and the README. `SITE_AUTHOR_BIO` in `.env` gives no number. This
+  closes the open "25 years" question.
+- **README before launch (Jared):** "Writing a post" explains
+  `featured: true`, the changes list adds the featured post card and the
+  case study's live-site and code buttons (`url` and `repo`), and the
+  credits' semicolon became two sentences. A deploy note waits for
+  Step 9, when `wrangler.jsonc` exists. Jared made the repo public on
+  2027-01-01.
